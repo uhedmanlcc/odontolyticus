@@ -3,13 +3,13 @@
   "image": "mcr.microsoft.com/devcontainers/typescript-node:26-trixie",
   "remoteUser": "node",
   "updateRemoteUserUID": true,
-  "forwardPorts": [5173],
+  "forwardPorts": [5173, 3000],
   "customizations": {
     "vscode": {
       "extensions": [
         "ms-azuretools.vscode-docker",
         "esbenp.prettier-vscode",
-        "dbaeumer.vscode-eslint"
+        "oxc.oxc-vscode"
       ]
     }
   }

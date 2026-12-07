@@ -1,0 +1,28 @@
+{
+  "name": "odontolyticus",
+  "version": "1.0.0",
+  "description": "An all-in-one dental practice management application featuring patient records, clinical charts, odontograms, digital prescriptions, appointment scheduling, and communication tools to streamline dentists' daily workflows.",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build:client": "npm --prefix client run build",
+    "lint:client": "npm --prefix client run lint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uhedmanlcc/odontolyticus.git"
+  },
+  "bugs": {
+    "url": "https://github.com/uhedmanlcc/odontolyticus/issues"
+  },
+  "homepage": "https://github.com/uhedmanlcc/odontolyticus#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "concurrently": "^10.1.0"
+  }
+}
