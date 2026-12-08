@@ -1,7 +1,7 @@
 import Footer from "../components/Footer";
 import Header from "../components/Header/Header";
-import SelectedFeature from "../components/SelectedFeature";
 import Sidebar from "../components/Sidebar";
+import { Outlet } from "react-router-dom";
 
 function HomePage() {
   return (
@@ -10,7 +10,7 @@ function HomePage() {
       <div className="authenticated-layout__body">
         <Sidebar />
         <main className="authenticated-layout__main">
-          <SelectedFeature />
+          <Outlet />
         </main>
       </div>
       <Footer />

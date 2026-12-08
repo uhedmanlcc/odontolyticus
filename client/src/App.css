@@ -245,8 +245,30 @@
   box-sizing: border-box;
 }
 
-.authenticated-layout__body > aside > .dev-placeholder {
+.sidebar-nav {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-nav__link {
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+}
+
+.sidebar-nav__link:hover,
+.sidebar-nav__link.active {
+  color: var(--text-h);
+  background: var(--accent-bg);
+}
+
+.sidebar-nav__link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .authenticated-layout__main {
