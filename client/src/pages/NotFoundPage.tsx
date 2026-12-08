@@ -1,5 +1,5 @@
 function NotFoundPage() {
-  return <></>;
+	return <></>;
 }
 
 export default NotFoundPage;

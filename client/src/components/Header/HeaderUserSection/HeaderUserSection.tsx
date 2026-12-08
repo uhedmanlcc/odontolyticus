@@ -3,13 +3,9 @@ import SignedInUserSection from "./SignedInUserSection";
 import SignedOutUserSection from "./SignedOutUserSection";
 
 function HeaderUserSection() {
-  const { isDemoSession, session } = useAuth();
+	const { isDemoSession, session } = useAuth();
 
-  return session || isDemoSession ? (
-    <SignedInUserSection />
-  ) : (
-    <SignedOutUserSection />
-  );
+	return session || isDemoSession ? <SignedInUserSection /> : <SignedOutUserSection />;
 }
 
 export default HeaderUserSection;

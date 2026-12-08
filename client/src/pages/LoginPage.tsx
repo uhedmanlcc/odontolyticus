@@ -1,5 +1,5 @@
 function LoginPage() {
-  return <></>;
+	return <></>;
 }
 
 export default LoginPage;

@@ -17,15 +17,15 @@ If you are developing a production application, we recommend enabling type-aware
 
 ```json
 {
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["react", "typescript", "oxc"],
+	"options": {
+		"typeAware": true
+	},
+	"rules": {
+		"react/rules-of-hooks": "error",
+		"react/only-export-components": ["warn", { "allowConstantExport": true }]
+	}
 }
 ```
 
@@ -42,3 +42,7 @@ The app exposes `signIn`, `signUp`, and `signOut` through `useAuth`. `/home` is 
 ## Temporary layout placeholders
 
 Use `<DevPlaceholder text="FOOTER" />` to visualize a component's available space while building the layout. It fills its parent's width and height, with a minimum height for unconstrained containers. Production builds warn when a `DevPlaceholder` is present; remove these before release.
+
+## Code formatting
+
+Run `npm run format` from the repository root to format client and server files with Prettier, or `npm run format:check` to verify them. Prettier uses tabs for indentation. The local `../.vscode/settings.json` is ignored by Git and sets this workspace's tab display width to 4; each developer can choose their own editor display settings.
