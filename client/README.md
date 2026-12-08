@@ -30,3 +30,15 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Supabase Auth
+
+1. Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from your Supabase project.
+2. Enable Email authentication in the Supabase dashboard.
+3. Run `npm run dev`.
+
+The app exposes `signIn`, `signUp`, and `signOut` through `useAuth`. `/home` is protected and redirects unauthenticated users to `/login`. Login and register components are intentionally empty scaffolds. Never expose a Supabase `service_role` key in this client.
+
+## Temporary layout placeholders
+
+Use `<DevPlaceholder text="FOOTER" />` to visualize a component's available space while building the layout. It fills its parent's width and height, with a minimum height for unconstrained containers. Production builds warn when a `DevPlaceholder` is present; remove these before release.
