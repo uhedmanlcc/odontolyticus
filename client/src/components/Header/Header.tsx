@@ -4,8 +4,9 @@ import UserSection from "./HeaderUserSection/HeaderUserSection";
 function Header() {
   return (
     <header>
-      <DevPlaceholder text="HEADER" />
-      <UserSection />
+      <DevPlaceholder text="HEADER">
+        <UserSection />
+      </DevPlaceholder>
     </header>
   );
 }

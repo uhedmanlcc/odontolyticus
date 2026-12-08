@@ -201,3 +201,144 @@
   font-size: 14px;
   text-align: center;
 }
+
+.authenticated-layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100svh;
+  width: 100%;
+}
+
+.authenticated-layout > header,
+.landing-layout > header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+}
+
+.authenticated-layout > header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.authenticated-layout > header > .dev-placeholder {
+  flex: 1;
+}
+
+.authenticated-layout__body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.authenticated-layout__body > aside {
+  display: flex;
+  flex: 0 0 clamp(160px, 22%, 260px);
+  padding: 16px;
+  border-right: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.authenticated-layout__body > aside > .dev-placeholder {
+  flex: 1;
+}
+
+.authenticated-layout__main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.authenticated-layout__main > section {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.authenticated-layout__main > section > .dev-placeholder {
+  flex: 1;
+}
+
+.authenticated-layout > footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.landing-layout {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100svh;
+  width: 100%;
+}
+
+.landing-layout > header {
+  display: flex;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.landing-layout > header > .dev-placeholder {
+  flex: 1;
+}
+
+.landing-layout__main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.landing-layout__main > .dev-placeholder {
+  flex: 1;
+  min-height: 60svh;
+}
+
+.landing-layout > footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .authenticated-layout > header {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .authenticated-layout__body > aside {
+    flex-basis: 120px;
+    padding: 8px;
+  }
+
+  .authenticated-layout__main {
+    padding: 8px;
+  }
+
+  .authenticated-layout > footer {
+    padding: 12px;
+  }
+
+  .landing-layout > header {
+    padding: 12px;
+  }
+
+  .landing-layout__main {
+    padding: 12px;
+  }
+
+  .landing-layout > footer {
+    padding: 12px;
+  }
+}
