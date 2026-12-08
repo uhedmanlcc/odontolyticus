@@ -1,5 +1,5 @@
 import Footer from "../components/Footer";
-import Header from "../components/Header";
+import Header from "../components/Header/Header";
 import SelectedFeature from "../components/SelectedFeature";
 import Sidebar from "../components/Sidebar";
 

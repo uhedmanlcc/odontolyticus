@@ -37,7 +37,7 @@ See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rule
 2. Enable Email authentication in the Supabase dashboard.
 3. Run `npm run dev`.
 
-The app exposes `signIn`, `signUp`, and `signOut` through `useAuth`. `/home` is protected and redirects unauthenticated users to `/login`. Login and register components are intentionally empty scaffolds. Never expose a Supabase `service_role` key in this client.
+The app exposes `signIn`, `signUp`, and `signOut` through `useAuth`. `/home` is protected and redirects unauthenticated users to `/login`. The header's Login button starts an in-memory demo session and navigates to `/home`; it does not authenticate with or persist a session to Supabase. Login and register components are intentionally empty scaffolds. Never expose a Supabase `service_role` key in this client.
 
 ## Temporary layout placeholders
 

@@ -9,28 +9,32 @@ import NotFoundPage from "./pages/NotFoundPage";
 import RegisterPage from "./pages/RegisterPage";
 
 function LandingRoute() {
-  const { isLoading, session } = useAuth();
+  const { isDemoSession, isLoading, session } = useAuth();
 
   if (isLoading) {
     return <p role="status">Cargando...</p>;
   }
 
-  return session ? <Navigate to="/home" replace /> : <LandingPage />;
+  return session || isDemoSession ? <Navigate to="/home" replace /> : <LandingPage />;
 }
 
 function GuestRoute() {
-  const { isLoading, session } = useAuth();
+  const { isDemoSession, isLoading, session } = useAuth();
 
   if (isLoading) {
     return <p role="status">Cargando...</p>;
   }
 
-  return session ? <Navigate to="/home" replace /> : <Outlet />;
+  return session || isDemoSession ? <Navigate to="/home" replace /> : <Outlet />;
 }
 
 function ProtectedRoute() {
-  const { initializationError, isConfigured, isLoading, session } = useAuth();
+  const { initializationError, isConfigured, isDemoSession, isLoading, session } = useAuth();
   const location = useLocation();
+
+  if (isDemoSession) {
+    return <Outlet />;
+  }
 
   if (!isConfigured) {
     return (

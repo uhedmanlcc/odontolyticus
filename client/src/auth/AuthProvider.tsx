@@ -4,6 +4,7 @@ import { AuthContext, type AuthContextValue } from "./authContext";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthContextValue["session"]>(null);
+  const [isDemoSession, setIsDemoSession] = useState(false);
   const [isLoading, setIsLoading] = useState(isSupabaseConfigured);
   const [initializationError, setInitializationError] = useState<string | null>(null);
 
@@ -75,7 +76,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   async function signOut() {
+    setIsDemoSession(false);
+
     if (!supabase) {
+      if (isDemoSession) {
+        return;
+      }
       throw new Error("Supabase no está configurado.");
     }
 
@@ -90,8 +96,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       value={{
         initializationError,
         isConfigured: isSupabaseConfigured,
+        isDemoSession,
         isLoading,
         session,
+        startDemoSession: () => setIsDemoSession(true),
         signIn,
         signOut,
         signUp,
