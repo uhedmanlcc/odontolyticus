@@ -1,9 +1,13 @@
-import DevPlaceholder from "../../../components/DevPlaceholder";
+import DevPlaceholder from "@/components/DevPlaceholder";
 
 function InventoryFeature() {
 	return (
 		<section>
-			<DevPlaceholder text="INVENTARIO" />
+			<DevPlaceholder text="INVENTARIO">
+				{/* TODO agregar tabla de inventario */}
+				{/* TODO agregar filtros */}
+				{/* TODO agregar opcion de ver en tabla o cuadrilla */}
+			</DevPlaceholder>
 		</section>
 	);
 }

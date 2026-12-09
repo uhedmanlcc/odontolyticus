@@ -1,6 +1,6 @@
-import DevPlaceholder from "../components/DevPlaceholder";
-import Footer from "../components/Footer";
-import Header from "../components/Header/Header";
+import DevPlaceholder from "@/components/DevPlaceholder";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header/Header";
 
 function LandingPage() {
 	return (

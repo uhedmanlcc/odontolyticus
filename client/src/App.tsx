@@ -1,16 +1,16 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import "./App.css";
-import { AuthProvider } from "./auth/AuthProvider";
-import { useAuth } from "./auth/useAuth";
-import CalendarFeature from "./pages/features/calendar/CalendarFeature";
-import InventoryFeature from "./pages/features/inventory/InventoryFeature";
-import PatientsFeature from "./pages/features/patients/PatientsFeature";
-import StatisticsFeature from "./pages/features/statistics/StatisticsFeature";
-import HomePage from "./pages/HomePage";
-import LandingPage from "./pages/LandingPage";
-import LoginPage from "./pages/LoginPage";
-import NotFoundPage from "./pages/NotFoundPage";
-import RegisterPage from "./pages/RegisterPage";
+import { AuthProvider } from "@/auth/AuthProvider";
+import { useAuth } from "@/auth/useAuth";
+import CalendarFeature from "@/pages/features/calendar/CalendarFeature";
+import InventoryFeature from "@/pages/features/inventory/InventoryFeature";
+import PatientsFeature from "@/pages/features/patients/PatientsFeature";
+import StatisticsFeature from "@/pages/features/statistics/StatisticsFeature";
+import HomePage from "@/pages/HomePage";
+import LandingPage from "@/pages/LandingPage";
+import LoginPage from "@/pages/LoginPage";
+import NotFoundPage from "@/pages/NotFoundPage";
+import RegisterPage from "@/pages/RegisterPage";
 
 function LandingRoute() {
 	const { isDemoSession, isLoading, session } = useAuth();

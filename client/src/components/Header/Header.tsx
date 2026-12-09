@@ -1,5 +1,5 @@
-import DevPlaceholder from "../DevPlaceholder";
-import UserSection from "./HeaderUserSection/HeaderUserSection";
+import DevPlaceholder from "@/components/DevPlaceholder";
+import UserSection from "@/components/Header/HeaderUserSection/HeaderUserSection";
 
 function Header() {
 	return (

@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { isSupabaseConfigured, supabase } from "./supabase";
-import { AuthContext, type AuthContextValue } from "./authContext";
+import { isSupabaseConfigured, supabase } from "@/auth/supabase";
+import { AuthContext, type AuthContextValue } from "@/auth/authContext";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
 	const [session, setSession] = useState<AuthContextValue["session"]>(null);

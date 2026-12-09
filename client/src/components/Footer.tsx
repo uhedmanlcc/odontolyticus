@@ -1,4 +1,4 @@
-import DevPlaceholder from "./DevPlaceholder";
+import DevPlaceholder from "@/components/DevPlaceholder";
 
 function Footer() {
 	return (

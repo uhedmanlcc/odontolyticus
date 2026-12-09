@@ -1,4 +1,4 @@
-import DevPlaceholder from "../../../components/DevPlaceholder";
+import DevPlaceholder from "@/components/DevPlaceholder";
 
 function StatisticsFeature() {
 	return (

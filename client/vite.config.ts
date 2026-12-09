@@ -1,4 +1,5 @@
 import react from "@vitejs/plugin-react";
+import { fileURLToPath, URL } from "node:url";
 import { defineConfig, type Plugin } from "vite";
 
 function warnAboutDevPlaceholders(): Plugin {
@@ -30,6 +31,11 @@ function warnAboutDevPlaceholders(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
+	resolve: {
+		alias: {
+			"@": fileURLToPath(new URL("./src", import.meta.url)),
+		},
+	},
 	server: {
 		host: "0.0.0.0",
 	},

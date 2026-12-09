@@ -1,6 +1,6 @@
-import { useAuth } from "../../../auth/useAuth";
-import SignedInUserSection from "./SignedInUserSection";
-import SignedOutUserSection from "./SignedOutUserSection";
+import { useAuth } from "@/auth/useAuth";
+import SignedInUserSection from "@/components/Header/HeaderUserSection/SignedInUserSection";
+import SignedOutUserSection from "@/components/Header/HeaderUserSection/SignedOutUserSection";
 
 function HeaderUserSection() {
 	const { isDemoSession, session } = useAuth();
