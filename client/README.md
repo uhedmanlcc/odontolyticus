@@ -46,3 +46,9 @@ Use `<DevPlaceholder text="FOOTER" />` to visualize a component's available spac
 ## Code formatting
 
 Run `npm run format` from the repository root to format client and server files with Prettier, or `npm run format:check` to verify them. Prettier uses tabs for indentation. The local `../.vscode/settings.json` is ignored by Git and sets this workspace's tab display width to 4; each developer can choose their own editor display settings.
+
+## Project tasks
+
+- [ ] Add a serverless local data provider with deterministic fixtures, so the client can run without the API server.
+- [ ] Define a shared data-access contract for switching between fixtures and the local API.
+- [ ] Add automated tests for the main client flows in both local modes.
