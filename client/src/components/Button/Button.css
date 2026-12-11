@@ -10,3 +10,19 @@
 .button:hover {
 	background-color: #0056b3;
 }
+
+.button--secondary {
+	background-color: #6c757d;
+}
+
+.button--secondary:hover {
+	background-color: #5a6268;
+}
+
+.button--danger {
+	background-color: #dc3545;
+}
+
+.button--danger:hover {
+	background-color: #c82333;
+}

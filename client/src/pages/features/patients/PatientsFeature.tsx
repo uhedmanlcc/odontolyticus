@@ -3,8 +3,9 @@ import Table, { type TableHeader } from "@/components/Table/Table";
 import "./PatientsFeature.css";
 import { useEffect, useState } from "react";
 import type { Patient } from "@/types/patients";
-import { getPatients } from "@/services/patients";
+import { deletePatient, getPatients } from "@/services/patients";
 import { Eye, Trash } from "lucide-react";
+import Dialog from "@/components/Dialog/Dialog";
 
 const tableHeaders: TableHeader<Patient>[] = [
 	{
@@ -21,6 +22,8 @@ const tableHeaders: TableHeader<Patient>[] = [
 
 function PatientsFeature() {
 	const [patients, setPatients] = useState<Patient[]>([]);
+	const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
+	const [isDialogOpen, setIsDialogOpen] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
 	useEffect(() => {
@@ -33,6 +36,33 @@ function PatientsFeature() {
 				);
 			});
 	}, []);
+
+	const handleClose = () => {
+		setIsDialogOpen(false);
+		setSelectedPatient(null);
+	};
+
+	const handleConfirm = () => {
+		if (!selectedPatient) return;
+
+		deletePatient(selectedPatient.id)
+			.then(() => {
+				setPatients((prevPatients) =>
+					prevPatients.filter((patient) => patient.id !== selectedPatient.id),
+				);
+			})
+			.catch((error: unknown) => {
+				console.error("Error deleting patient:", error);
+				setError(
+					error instanceof Error ? error.message : "No se pudo eliminar el paciente.",
+				);
+			})
+			.finally(() => {
+				handleClose();
+			});
+
+		handleClose();
+	};
 
 	return (
 		<section className="patients-feature">
@@ -57,11 +87,28 @@ function PatientsFeature() {
 							id: "delete",
 							icon: <Trash />,
 							tooltip: "Eliminar paciente",
-							// action: () => {}, TODO open dialog to confirm deletion
+							action: (patient: Patient) => {
+								setSelectedPatient(patient);
+								setIsDialogOpen(true);
+							},
 						},
 					]}
 				/>
 			)}
+			<Dialog isOpen={isDialogOpen} onClose={handleClose}>
+				<p>
+					¿Deseas eliminar a {selectedPatient?.first_name} {selectedPatient?.last_name}?
+				</p>
+
+				<div className="dialog__actions">
+					<Button variant="secondary" onClick={handleClose}>
+						Cancelar
+					</Button>
+					<Button variant="danger" onClick={handleConfirm}>
+						Eliminar
+					</Button>
+				</div>
+			</Dialog>
 		</section>
 	);
 }

@@ -1,0 +1,9 @@
+.dialog[open] {
+	display: flex;
+	flex-direction: column;
+}
+
+.dialog::backdrop {
+	background: rgb(0 0 0 / 20%);
+	backdrop-filter: blur(4px);
+}
