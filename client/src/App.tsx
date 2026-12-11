@@ -5,13 +5,14 @@ import { useAuth } from "@/auth/useAuth";
 import CalendarFeature from "@/pages/features/calendar/CalendarFeature";
 import InventoryFeature from "@/pages/features/inventory/InventoryFeature";
 import PatientsFeature from "@/pages/features/patients/PatientsFeature";
+import ViewPatientForm from "@/pages/features/patients/ViewPatientForm";
+import CreatePatientForm from "@/pages/features/patients/CreatePatientForm";
 import StatisticsFeature from "@/pages/features/statistics/StatisticsFeature";
 import HomePage from "@/pages/HomePage";
 import LandingPage from "@/pages/LandingPage";
 import LoginPage from "@/pages/LoginPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import RegisterPage from "@/pages/RegisterPage";
-import CreatePatientForm from "./pages/features/patients/CreatePatientForm";
 
 function LandingRoute() {
 	const { isDemoSession, isLoading, session } = useAuth();
@@ -77,6 +78,7 @@ function App() {
 						<Route path="/home" element={<HomePage />}>
 							<Route index element={<Navigate to="patients" replace />} />
 							<Route path="patients" element={<PatientsFeature />} />
+							<Route path="patients/:id" element={<ViewPatientForm />} />
 							<Route path="patients/new" element={<CreatePatientForm />} />
 							<Route path="calendar" element={<CalendarFeature />} />
 							<Route path="statistics" element={<StatisticsFeature />} />

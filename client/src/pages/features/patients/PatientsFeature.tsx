@@ -83,7 +83,9 @@ function PatientsFeature() {
 							id: "view",
 							icon: <Eye />,
 							tooltip: "Ver detalles del paciente",
-							// action: () => {}, TODO navigate to patient details page
+							action: (patient: Patient) => {
+								navigate(`/home/patients/${patient.id}`);
+							},
 						},
 						{
 							id: "delete",
