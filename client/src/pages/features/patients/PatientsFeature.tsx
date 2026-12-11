@@ -4,6 +4,7 @@ import "./PatientsFeature.css";
 import { useEffect, useState } from "react";
 import type { Patient } from "@/types/patients";
 import { getPatients } from "@/services/patients";
+import { Eye, Trash } from "lucide-react";
 
 const tableHeaders: TableHeader<Patient>[] = [
 	{
@@ -45,6 +46,20 @@ function PatientsFeature() {
 					tableHeaders={tableHeaders}
 					tableData={patients}
 					getRowKey={(row) => row.id}
+					rowActions={[
+						{
+							id: "view",
+							icon: <Eye />,
+							tooltip: "Ver detalles del paciente",
+							// action: () => {}, TODO navigate to patient details page
+						},
+						{
+							id: "delete",
+							icon: <Trash />,
+							tooltip: "Eliminar paciente",
+							// action: () => {}, TODO open dialog to confirm deletion
+						},
+					]}
 				/>
 			)}
 		</section>
