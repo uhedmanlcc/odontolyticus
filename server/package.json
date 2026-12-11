@@ -4,7 +4,10 @@
 	"version": "1.0.0",
 	"description": "Odontolyticus API server",
 	"scripts": {
-		"dev": "tsx watch src/index.ts"
+		"dev": "tsx watch src/index.ts",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:coverage": "vitest run --coverage"
 	},
 	"keywords": [],
 	"author": "",
@@ -13,8 +16,12 @@
 	"devDependencies": {
 		"@types/node": "^26.6.11",
 		"@types/pg": "^8.23.1",
+		"@types/supertest": "^7.2.1",
+		"@vitest/coverage-v8": "^5.1.2",
+		"supertest": "^7.3.2",
 		"tsx": "^4.23.15",
-		"typescript": "^7.0.2"
+		"typescript": "^7.0.2",
+		"vitest": "^5.1.2"
 	},
 	"dependencies": {
 		"dotenv": "^18.0.10",

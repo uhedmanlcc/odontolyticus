@@ -1,4 +1,4 @@
-import { AppError } from "../errors/app-error.js";
+import { InternalError } from "../errors/internal-error.js";
 import { NotFoundError } from "../errors/not-found-error.js";
 import type { Patient } from "../models/patient.model.js";
 import * as patientModel from "../models/patient.model.js";
@@ -27,7 +27,7 @@ export async function createPatient(input: unknown): Promise<Patient> {
 	const patient = await patientModel.createPatient(parsedPatient);
 
 	if (!patient) {
-		throw new AppError(500, "PATIENT_CREATE_FAILED", "No se pudo crear el paciente.");
+		throw new InternalError("PATIENT_CREATE_FAILED", "No se pudo crear el paciente.");
 	}
 
 	return patient;
