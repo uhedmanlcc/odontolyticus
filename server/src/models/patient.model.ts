@@ -26,7 +26,7 @@ export async function getPatients(): Promise<Patient[]> {
 	return result.rows;
 }
 
-export async function getPatient(id: string): Promise<Patient> {
+export async function getPatient(id: string): Promise<Patient | null> {
 	const result = await pool.query<Patient>(
 		`SELECT id, first_name, last_name, email, phone, birth_date, created_at
 		 FROM patients
@@ -34,16 +34,10 @@ export async function getPatient(id: string): Promise<Patient> {
 		[id],
 	);
 
-	const patient = result.rows[0];
-
-	if (!patient) {
-		throw new Error("Patient not found");
-	}
-
-	return patient;
+	return result.rows[0] ?? null;
 }
 
-export async function createPatient(patient: CreatePatientInput): Promise<Patient> {
+export async function createPatient(patient: CreatePatientInput): Promise<Patient | null> {
 	const result = await pool.query<Patient>(
 		`INSERT INTO patients (first_name, last_name, email, phone, birth_date)
 		 VALUES ($1, $2, $3, $4, $5)
@@ -51,15 +45,13 @@ export async function createPatient(patient: CreatePatientInput): Promise<Patien
 		[patient.first_name, patient.last_name, patient.email, patient.phone, patient.birth_date],
 	);
 
-	const createdPatient = result.rows[0];
-	if (!createdPatient) {
-		throw new Error("Failed to create patient");
-	}
-
-	return createdPatient;
+	return result.rows[0] ?? null;
 }
 
-export async function replacePatient(id: string, patient: ReplacePatientInput): Promise<Patient> {
+export async function replacePatient(
+	id: string,
+	patient: ReplacePatientInput,
+): Promise<Patient | null> {
 	const result = await pool.query<Patient>(
 		`UPDATE patients
 		 SET first_name = $1, last_name = $2, email = $3, phone = $4, birth_date = $5
@@ -75,15 +67,13 @@ export async function replacePatient(id: string, patient: ReplacePatientInput): 
 		],
 	);
 
-	const updatedPatient = result.rows[0];
-	if (!updatedPatient) {
-		throw new Error("Patient not found");
-	}
-
-	return updatedPatient;
+	return result.rows[0] ?? null;
 }
 
-export async function patchPatient(id: string, patient: PatchPatientInput): Promise<Patient> {
+export async function patchPatient(
+	id: string,
+	patient: PatchPatientInput,
+): Promise<Patient | null> {
 	const assignments: string[] = [];
 	const values: (string | null)[] = [];
 
@@ -95,10 +85,6 @@ export async function patchPatient(id: string, patient: PatchPatientInput): Prom
 		}
 	}
 
-	if (assignments.length === 0) {
-		throw new Error("At least one patient field must be provided");
-	}
-
 	values.push(id);
 	const result = await pool.query<Patient>(
 		`UPDATE patients
@@ -108,22 +94,16 @@ export async function patchPatient(id: string, patient: PatchPatientInput): Prom
 		values,
 	);
 
-	const updatedPatient = result.rows[0];
-	if (!updatedPatient) {
-		throw new Error("Patient not found");
-	}
-
-	return updatedPatient;
+	return result.rows[0] ?? null;
 }
 
-export async function deletePatient(id: string): Promise<void> {
+export async function deletePatient(id: string): Promise<boolean> {
 	const result = await pool.query(
 		`UPDATE patients
 		 SET deleted_at = now()
 		 WHERE id = $1 AND deleted_at IS NULL`,
 		[id],
 	);
-	if (result.rowCount !== 1) {
-		throw new Error("Patient not found");
-	}
+
+	return result.rowCount === 1;
 }

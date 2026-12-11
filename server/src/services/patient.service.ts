@@ -1,3 +1,5 @@
+import { AppError } from "../errors/app-error.js";
+import { NotFoundError } from "../errors/not-found-error.js";
 import type { Patient } from "../models/patient.model.js";
 import * as patientModel from "../models/patient.model.js";
 import {
@@ -10,40 +12,53 @@ export function getPatients(): Promise<Patient[]> {
 	return patientModel.getPatients();
 }
 
-export function getPatient(id: string): Promise<Patient> {
-	return patientModel.getPatient(id);
-}
+export async function getPatient(id: string): Promise<Patient> {
+	const patient = await patientModel.getPatient(id);
 
-export function createPatient(input: unknown): Promise<Patient> {
-	const parsed = createPatientSchema.safeParse(input);
-
-	if (!parsed.success) {
-		throw parsed.error;
+	if (!patient) {
+		throw new NotFoundError(`No se encontró el paciente con ID ${id}.`);
 	}
 
-	return patientModel.createPatient(parsed.data);
+	return patient;
 }
 
-export function replacePatient(id: string, input: unknown): Promise<Patient> {
-	const parsed = replacePatientSchema.safeParse(input);
+export async function createPatient(input: unknown): Promise<Patient> {
+	const parsedPatient = createPatientSchema.parse(input);
+	const patient = await patientModel.createPatient(parsedPatient);
 
-	if (!parsed.success) {
-		throw parsed.error;
+	if (!patient) {
+		throw new AppError(500, "PATIENT_CREATE_FAILED", "No se pudo crear el paciente.");
 	}
 
-	return patientModel.replacePatient(id, parsed.data);
+	return patient;
 }
 
-export function patchPatient(id: string, input: unknown): Promise<Patient> {
-	const parsed = patchPatientSchema.safeParse(input);
+export async function replacePatient(id: string, input: unknown): Promise<Patient> {
+	const parsedPatient = replacePatientSchema.parse(input);
+	const patient = await patientModel.replacePatient(id, parsedPatient);
 
-	if (!parsed.success) {
-		throw parsed.error;
+	if (!patient) {
+		throw new NotFoundError(`No se encontró el paciente con ID ${id}.`);
 	}
 
-	return patientModel.patchPatient(id, parsed.data);
+	return patient;
 }
 
-export function deletePatient(id: string): Promise<void> {
-	return patientModel.deletePatient(id);
+export async function patchPatient(id: string, input: unknown): Promise<Patient> {
+	const parsedPatient = patchPatientSchema.parse(input);
+	const patient = await patientModel.patchPatient(id, parsedPatient);
+
+	if (!patient) {
+		throw new NotFoundError(`No se encontró el paciente con ID ${id}.`);
+	}
+
+	return patient;
+}
+
+export async function deletePatient(id: string): Promise<void> {
+	const deleted = await patientModel.deletePatient(id);
+
+	if (!deleted) {
+		throw new NotFoundError(`No se encontró el paciente con ID ${id}.`);
+	}
 }

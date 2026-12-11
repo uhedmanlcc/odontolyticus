@@ -9,7 +9,8 @@ export async function getPatients(
 	next: NextFunction,
 ): Promise<void> {
 	try {
-		response.json(await patientService.getPatients());
+		const patients = await patientService.getPatients();
+		response.status(200).json(patients);
 	} catch (error) {
 		next(error);
 	}
@@ -21,7 +22,8 @@ export async function getPatient(
 	next: NextFunction,
 ): Promise<void> {
 	try {
-		response.json(await patientService.getPatient(request.params.id));
+		const patient = await patientService.getPatient(request.params.id);
+		response.status(200).json(patient);
 	} catch (error) {
 		next(error);
 	}
