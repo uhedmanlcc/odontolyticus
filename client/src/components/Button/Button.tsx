@@ -4,11 +4,12 @@ type ButtonProps = {
 	children?: React.ReactNode;
 	onClick?: () => void;
 	variant?: "primary" | "secondary" | "danger";
+	type?: "button" | "submit" | "reset";
 };
 
-function Button({ children, onClick, variant = "primary" }: ButtonProps) {
+function Button({ children, onClick, type = "button", variant = "primary" }: ButtonProps) {
 	return (
-		<button className={`button button--${variant}`} onClick={onClick}>
+		<button className={`button button--${variant}`} onClick={onClick} type={type}>
 			{children}
 		</button>
 	);

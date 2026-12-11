@@ -6,6 +6,7 @@ import type { Patient } from "@/types/patients";
 import { deletePatient, getPatients } from "@/services/patients";
 import { Eye, Trash } from "lucide-react";
 import Dialog from "@/components/Dialog/Dialog";
+import { useNavigate } from "react-router-dom";
 
 const tableHeaders: TableHeader<Patient>[] = [
 	{
@@ -25,6 +26,7 @@ function PatientsFeature() {
 	const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
 	const [isDialogOpen, setIsDialogOpen] = useState(false);
 	const [error, setError] = useState<string | null>(null);
+	const navigate = useNavigate();
 
 	useEffect(() => {
 		getPatients()
@@ -67,7 +69,7 @@ function PatientsFeature() {
 	return (
 		<section className="patients-feature">
 			<div className="patients-feature__actions">
-				<Button>Nuevo paciente</Button>
+				<Button onClick={() => navigate("/home/patients/new")}>Nuevo paciente</Button>
 			</div>
 			{error ? (
 				<p role="alert">{error}</p>

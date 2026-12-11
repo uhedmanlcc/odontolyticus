@@ -21,6 +21,38 @@ export async function getPatients(): Promise<Patient[]> {
 	return response.json();
 }
 
+export async function createPatient(patient: Omit<Patient, "id" | "created_at">): Promise<Patient> {
+	const mode = import.meta.env.MODE;
+
+	if (mode === "development" || mode === "local") {
+		const newPatient: Patient = {
+			...patient,
+			id: String(Date.now()),
+			created_at: new Date().toISOString(),
+		};
+		mockPatients.push(newPatient);
+		return newPatient;
+	}
+
+	if (mode !== "server" && mode !== "production") {
+		throw new Error(`Unsupported patient data mode: ${mode}`);
+	}
+
+	const response = await fetch("/api/patients", {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+		},
+		body: JSON.stringify(patient),
+	});
+
+	if (!response.ok) {
+		throw new Error(`Failed to create patient: ${response.status} ${response.statusText}`);
+	}
+
+	return response.json();
+}
+
 export async function deletePatient(patientId: string): Promise<void> {
 	const mode = import.meta.env.MODE;
 
