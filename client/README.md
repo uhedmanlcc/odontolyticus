@@ -2,6 +2,29 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
+## Patient data modes
+
+The patient screen uses the shared service in `src/services/patients.ts`. Its data source is selected by the Vite mode:
+
+- `local` uses the fixtures in `src/data/mockPatients.ts`. It runs entirely in the browser, needs no API or database, and resets to the fixture data when the page is reloaded.
+- `server` requests `GET /api/patients` from the local API. It does not silently fall back to fixture data if the API is unavailable.
+- `production` also uses the API.
+
+Run these commands from the repository root:
+
+```sh
+# Client with in-memory fixture data; API and database are not needed.
+npm run dev:client
+
+# Client in server mode only; start the API and database separately.
+npm run dev:client:server
+
+# Full development setup: server-mode client and API.
+npm run dev
+```
+
+Running `npm run dev` from `client/` starts Vite in local mode as well. The Vite development proxy forwards `/api` requests to `http://localhost:3000`; the API path is preserved.
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
@@ -49,6 +72,6 @@ Run `npm run format` from the repository root to format client and server files 
 
 ## Project tasks
 
-- [ ] Add a serverless local data provider with deterministic fixtures, so the client can run without the API server.
-- [ ] Define a shared data-access contract for switching between fixtures and the local API.
+- [x] Add a serverless local data provider with deterministic fixtures, so the client can run without the API server.
+- [x] Define a shared data-access contract for switching between fixtures and the local API.
 - [ ] Add automated tests for the main client flows in both local modes.

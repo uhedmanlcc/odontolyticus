@@ -21,7 +21,7 @@ app.listen(port, "0.0.0.0", () => {
 	console.log(`API server listening on http://localhost:${port}`);
 });
 
-app.get("/patients", async (_request, response, next) => {
+app.get("/api/patients", async (_request, response, next) => {
 	try {
 		const result = await pool.query(
 			"SELECT id, first_name, last_name, email, phone, birth_date, created_at FROM patients ORDER BY created_at",

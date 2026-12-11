@@ -1,38 +1,52 @@
 import Button from "@/components/Button/Button";
 import Table, { type TableHeader } from "@/components/Table/Table";
 import "./PatientsFeature.css";
-
-type Patient = {
-	id: number;
-	name: string;
-	age: number;
-};
+import { useEffect, useState } from "react";
+import type { Patient } from "@/types/patients";
+import { getPatients } from "@/services/patients";
 
 const tableHeaders: TableHeader<Patient>[] = [
 	{
 		id: "name",
 		label: "Nombre",
-		renderCell: (row: Patient) => row.name,
+		renderCell: (row: Patient) => `${row.first_name} ${row.last_name}`,
 	},
 	{
-		id: "age",
-		label: "Edad",
-		renderCell: (row: Patient) => row.age,
+		id: "phone",
+		label: "Teléfono",
+		renderCell: (row: Patient) => row.phone ?? "—",
 	},
-];
-
-const tableData = [
-	{ id: 1, name: "Juan Pérez", age: 30 },
-	{ id: 2, name: "María López", age: 25 },
 ];
 
 function PatientsFeature() {
+	const [patients, setPatients] = useState<Patient[]>([]);
+	const [error, setError] = useState<string | null>(null);
+
+	useEffect(() => {
+		getPatients()
+			.then((data) => setPatients(data))
+			.catch((error: unknown) => {
+				console.error("Error fetching patients:", error);
+				setError(
+					error instanceof Error ? error.message : "No se pudieron cargar los pacientes.",
+				);
+			});
+	}, []);
+
 	return (
 		<section className="patients-feature">
 			<div className="patients-feature__actions">
 				<Button>Nuevo paciente</Button>
 			</div>
-			<Table tableHeaders={tableHeaders} tableData={tableData} getRowKey={(row) => row.id} />
+			{error ? (
+				<p role="alert">{error}</p>
+			) : (
+				<Table
+					tableHeaders={tableHeaders}
+					tableData={patients}
+					getRowKey={(row) => row.id}
+				/>
+			)}
 		</section>
 	);
 }
