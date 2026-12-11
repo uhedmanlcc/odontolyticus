@@ -32,6 +32,14 @@ docker compose -f server/compose.yaml exec db sh -c \
   'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT id, first_name, last_name FROM patients;"'
 ```
 
+Patient deletion is logical: `DELETE /api/patients/:id` sets `deleted_at`, and normal patient lists omit deleted rows. The `002_add_patient_deleted_at.sql` script runs automatically for a new database volume. For an existing volume, apply it once from the repository root:
+
+```sh
+docker compose -f server/compose.yaml exec -T db \
+  sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
+  < server/db/init/002_add_patient_deleted_at.sql
+```
+
 ## Running the API
 
 With the database running and `server/.env` configured, start the API from the repository root:
