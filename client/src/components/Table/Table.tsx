@@ -19,22 +19,23 @@ type TableProps<Row> = {
 	tableData: Row[];
 	getRowKey: (row: Row) => Key;
 	rowActions?: RowAction<Row>[];
+	emptyMessage?: string;
 };
 
-function Table({ tableHeaders, tableData, getRowKey, rowActions }: TableProps<any>) {
+function Table({ tableHeaders, tableData, getRowKey, rowActions, emptyMessage }: TableProps<any>) {
 	return (
-		<table>
-			<thead>
-				<tr>
-					{tableHeaders.map((header) => (
-						<th key={header.id}>{header.label}</th>
-					))}
-					{rowActions && rowActions.length > 0 && <th>Acciones</th>}
-				</tr>
-			</thead>
-			<tbody>
-				{tableData.length ? (
-					tableData.map((row) => (
+		<div className="table-container">
+			<table>
+				<thead>
+					<tr>
+						{tableHeaders.map((header) => (
+							<th key={header.id}>{header.label}</th>
+						))}
+						{rowActions && rowActions.length > 0 && <th>Acciones</th>}
+					</tr>
+				</thead>
+				<tbody>
+					{tableData.map((row) => (
 						<tr key={getRowKey(row)}>
 							{tableHeaders.map((header) => (
 								<td key={header.id}>{header.renderCell(row)}</td>
@@ -53,14 +54,13 @@ function Table({ tableHeaders, tableData, getRowKey, rowActions }: TableProps<an
 								</td>
 							)}
 						</tr>
-					))
-				) : (
-					<tr>
-						<td colSpan={tableHeaders.length}>No hay pacientes</td>
-					</tr>
-				)}
-			</tbody>
-		</table>
+					))}
+				</tbody>
+			</table>
+			{!tableData.length && (
+				<div className="table__empty-state">{emptyMessage || "No hay datos"}</div>
+			)}
+		</div>
 	);
 }
 
