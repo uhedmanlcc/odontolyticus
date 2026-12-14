@@ -45,6 +45,8 @@ function Table({ tableHeaders, tableData, getRowKey, rowActions, emptyMessage }:
 									{rowActions.map((action) => (
 										<button
 											key={action.id}
+											className="table__action-button"
+											type="button"
 											title={action.tooltip}
 											onClick={() => action.action && action.action(row)}
 										>
