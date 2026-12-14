@@ -4,7 +4,7 @@ import "./PatientsFeature.css";
 import { useEffect, useState } from "react";
 import type { Patient } from "@/types/patients";
 import { deletePatient, getPatients } from "@/services/patients";
-import { Eye, Trash } from "lucide-react";
+import { Eye, Pencil, Trash } from "lucide-react";
 import Dialog from "@/components/Dialog/Dialog";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/useToast";
@@ -80,6 +80,14 @@ function PatientsFeature() {
 						tooltip: "Ver detalles del paciente",
 						action: (patient: Patient) => {
 							navigate(`/home/patients/${patient.id}`);
+						},
+					},
+					{
+						id: "edit",
+						icon: <Pencil />,
+						tooltip: "Editar paciente",
+						action: (patient: Patient) => {
+							navigate(`/home/patients/${patient.id}/edit`);
 						},
 					},
 					{

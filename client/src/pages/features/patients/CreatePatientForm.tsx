@@ -1,9 +1,11 @@
 import Button from "@/components/Button/Button";
-import "./CreatePatientForm.css";
 import type { SubmitEvent } from "react";
 import { createPatient } from "@/services/patients";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/useToast";
+import Form from "@/components/Form/Form";
+import FormActions from "@/components/Form/FormActions";
+import FormField from "@/components/Form/FormField";
 
 const CreatePatientForm = () => {
 	const navigate = useNavigate();
@@ -33,39 +35,52 @@ const CreatePatientForm = () => {
 	};
 
 	return (
-		<section className="create-patient-form">
+		<section className="form">
 			<h2>Crear nuevo paciente</h2>
 
-			<form className="create-patient-form__form" onSubmit={handleSubmit}>
-				<div className="create-patient-form__field">
-					<input id="first_name" name="first_name" type="text" placeholder=" " required />
-					<label htmlFor="first_name">Nombre *</label>
-				</div>
+			<Form onSubmit={handleSubmit}>
+				<FormField
+					id="first_name"
+					name="first_name"
+					type="text"
+					label="Nombre"
+					placeholder=" "
+					required
+				/>
+				<FormField
+					id="last_name"
+					name="last_name"
+					type="text"
+					label="Apellido"
+					placeholder=" "
+					required
+				/>
+				<FormField
+					id="email"
+					name="email"
+					type="email"
+					label="Correo electrónico"
+					placeholder=" "
+					fullWidth
+				/>
+				<FormField
+					id="phone"
+					name="phone"
+					type="tel"
+					label="Teléfono"
+					placeholder=" "
+				/>
+				<FormField
+					id="birth_date"
+					name="birth_date"
+					type="date"
+					label="Fecha de nacimiento"
+				/>
 
-				<div className="create-patient-form__field">
-					<input id="last_name" name="last_name" type="text" placeholder=" " required />
-					<label htmlFor="last_name">Apellido *</label>
-				</div>
-
-				<div className="create-patient-form__field create-patient-form__field--full">
-					<input id="email" name="email" type="email" placeholder=" " />
-					<label htmlFor="email">Correo electrónico</label>
-				</div>
-
-				<div className="create-patient-form__field">
-					<input id="phone" name="phone" type="tel" placeholder=" " />
-					<label htmlFor="phone">Teléfono</label>
-				</div>
-
-				<div className="create-patient-form__field">
-					<input id="birth_date" name="birth_date" type="date" />
-					<label htmlFor="birth_date">Fecha de nacimiento</label>
-				</div>
-
-				<div className="create-patient-form__actions">
+				<FormActions>
 					<Button type="submit">Crear paciente</Button>
-				</div>
-			</form>
+				</FormActions>
+			</Form>
 		</section>
 	);
 };

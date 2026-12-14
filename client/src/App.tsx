@@ -13,7 +13,8 @@ import LandingPage from "@/pages/LandingPage";
 import LoginPage from "@/pages/LoginPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import RegisterPage from "@/pages/RegisterPage";
-import { ToastProvider } from "./hooks/ToastProvider";
+import { ToastProvider } from "./providers/ToastProvider";
+import EditPatientForm from "./pages/features/patients/EditPatientForm";
 
 function LandingRoute() {
 	const { isDemoSession, isLoading, session } = useAuth();
@@ -81,6 +82,7 @@ function App() {
 								<Route index element={<Navigate to="patients" replace />} />
 								<Route path="patients" element={<PatientsFeature />} />
 								<Route path="patients/:id" element={<ViewPatientForm />} />
+								<Route path="patients/:id/edit" element={<EditPatientForm />} />
 								<Route path="patients/new" element={<CreatePatientForm />} />
 								<Route path="calendar" element={<CalendarFeature />} />
 								<Route path="statistics" element={<StatisticsFeature />} />

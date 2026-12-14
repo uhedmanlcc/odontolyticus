@@ -1,9 +1,10 @@
-import "./CreatePatientForm.css";
 import { useEffect, useState } from "react";
 import { getPatient } from "@/services/patients";
 import { useParams } from "react-router-dom";
 import type { Patient } from "@/types/patients";
 import { useToast } from "@/hooks/useToast";
+import Form from "@/components/Form/Form";
+import FormField from "@/components/Form/FormField";
 
 const ViewPatientForm = () => {
 	const { id } = useParams();
@@ -28,58 +29,55 @@ const ViewPatientForm = () => {
 	}, [id, toast]);
 
 	return (
-		<section className="create-patient-form">
+		<section className="form">
 			<h2>Ver paciente</h2>
 			{/* TODO: go back to patients list */}
 			{/* TODO: unselectable inputs but copyable */}
-			<form className="create-patient-form__form">
-				<div className="create-patient-form__field">
-					<input
-						id="first_name"
-						name="first_name"
-						value={patientData?.first_name || ""}
-						readOnly
-					/>
-					<label htmlFor="first_name">Nombre *</label>
-				</div>
-
-				<div className="create-patient-form__field">
-					<input
-						id="last_name"
-						name="last_name"
-						value={patientData?.last_name || ""}
-						readOnly
-					/>
-					<label htmlFor="last_name">Apellido *</label>
-				</div>
-
-				<div className="create-patient-form__field create-patient-form__field--full">
-					<input id="email" name="email" value={patientData?.email || ""} readOnly />
-					<label htmlFor="email">Correo electrónico</label>
-				</div>
-
-				<div className="create-patient-form__field">
-					<input
-						id="phone"
-						name="phone"
-						type="tel"
-						value={patientData?.phone || ""}
-						readOnly
-					/>
-					<label htmlFor="phone">Teléfono</label>
-				</div>
-
-				<div className="create-patient-form__field">
-					<input
-						id="birth_date"
-						name="birth_date"
-						type="date"
-						value={patientData?.birth_date || ""}
-						readOnly
-					/>
-					<label htmlFor="birth_date">Fecha de nacimiento</label>
-				</div>
-			</form>
+			<Form>
+				<FormField
+					id="first_name"
+					name="first_name"
+					value={patientData?.first_name || ""}
+					label="Nombre"
+					readOnly
+					placeholder=" "
+				/>
+				<FormField
+					id="last_name"
+					name="last_name"
+					value={patientData?.last_name || ""}
+					label="Apellido"
+					readOnly
+					placeholder=" "
+				/>
+				<FormField
+					id="email"
+					name="email"
+					type="email"
+					value={patientData?.email || ""}
+					label="Correo electrónico"
+					readOnly
+					placeholder=" "
+					fullWidth
+				/>
+				<FormField
+					id="phone"
+					name="phone"
+					type="tel"
+					value={patientData?.phone || ""}
+					label="Teléfono"
+					readOnly
+					placeholder=" "
+				/>
+				<FormField
+					id="birth_date"
+					name="birth_date"
+					type="date"
+					value={patientData?.birth_date || ""}
+					label="Fecha de nacimiento"
+					readOnly
+				/>
+			</Form>
 		</section>
 	);
 };
