@@ -8,6 +8,7 @@ import Form from "@/components/Form/Form";
 import FormActions from "@/components/Form/FormActions";
 import FormField from "@/components/Form/FormField";
 import type { SubmitEvent } from "react";
+import { MoveLeft } from "lucide-react";
 
 const EditPatientForm = () => {
 	const { id } = useParams();
@@ -63,8 +64,10 @@ const EditPatientForm = () => {
 
 	return (
 		<section className="form">
-			<h2>Editar paciente</h2>
-			{/* TODO: go back to patients list */}
+			<Button onClick={() => window.history.back()} variant="transparent">
+				<MoveLeft />
+				Pacientes
+			</Button>
 			{/* TODO: unselectable inputs but copyable */}
 			<Form onSubmit={handleSubmit}>
 				<FormField

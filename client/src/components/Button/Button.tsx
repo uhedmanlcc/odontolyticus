@@ -3,7 +3,7 @@ import "./Button.css";
 type ButtonProps = {
 	children?: React.ReactNode;
 	onClick?: () => void;
-	variant?: "primary" | "secondary" | "danger";
+	variant?: "primary" | "secondary" | "danger" | "transparent";
 	type?: "button" | "submit" | "reset";
 };
 

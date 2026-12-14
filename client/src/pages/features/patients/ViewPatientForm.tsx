@@ -5,6 +5,8 @@ import type { Patient } from "@/types/patients";
 import { useToast } from "@/hooks/useToast";
 import Form from "@/components/Form/Form";
 import FormField from "@/components/Form/FormField";
+import Button from "@/components/Button/Button";
+import { MoveLeft } from "lucide-react";
 
 const ViewPatientForm = () => {
 	const { id } = useParams();
@@ -30,8 +32,10 @@ const ViewPatientForm = () => {
 
 	return (
 		<section className="form">
-			<h2>Ver paciente</h2>
-			{/* TODO: go back to patients list */}
+			<Button onClick={() => window.history.back()} variant="transparent">
+				<MoveLeft />
+				Pacientes
+			</Button>
 			{/* TODO: unselectable inputs but copyable */}
 			<Form>
 				<FormField
