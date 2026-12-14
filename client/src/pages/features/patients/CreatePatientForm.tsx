@@ -3,9 +3,11 @@ import "./CreatePatientForm.css";
 import type { SubmitEvent } from "react";
 import { createPatient } from "@/services/patients";
 import { useNavigate } from "react-router-dom";
+import { useToast } from "@/hooks/useToast";
 
 const CreatePatientForm = () => {
 	const navigate = useNavigate();
+	const toast = useToast();
 
 	const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -22,10 +24,15 @@ const CreatePatientForm = () => {
 			.then((newPatient) => {
 				console.log("Paciente creado:", newPatient);
 				navigate("/home/patients");
+				toast.open("success", "Paciente creado exitosamente.", { duration: 3000 });
 			})
 			.catch((error: unknown) => {
 				console.error("Error al crear el paciente:", error);
-				// TODO: Show error message to the user
+				toast.open(
+					"error",
+					error instanceof Error ? error.message : "No se pudo crear el paciente.",
+					{ duration: null },
+				);
 			});
 	};
 

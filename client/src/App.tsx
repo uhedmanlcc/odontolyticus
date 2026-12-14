@@ -13,6 +13,7 @@ import LandingPage from "@/pages/LandingPage";
 import LoginPage from "@/pages/LoginPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import RegisterPage from "@/pages/RegisterPage";
+import { ToastProvider } from "./hooks/ToastProvider";
 
 function LandingRoute() {
 	const { isDemoSession, isLoading, session } = useAuth();
@@ -67,27 +68,29 @@ function ProtectedRoute() {
 function App() {
 	return (
 		<BrowserRouter>
-			<AuthProvider>
-				<Routes>
-					<Route path="/" element={<LandingRoute />} />
-					<Route element={<GuestRoute />}>
-						<Route path="/login" element={<LoginPage />} />
-						<Route path="/register" element={<RegisterPage />} />
-					</Route>
-					<Route element={<ProtectedRoute />}>
-						<Route path="/home" element={<HomePage />}>
-							<Route index element={<Navigate to="patients" replace />} />
-							<Route path="patients" element={<PatientsFeature />} />
-							<Route path="patients/:id" element={<ViewPatientForm />} />
-							<Route path="patients/new" element={<CreatePatientForm />} />
-							<Route path="calendar" element={<CalendarFeature />} />
-							<Route path="statistics" element={<StatisticsFeature />} />
-							<Route path="inventory" element={<InventoryFeature />} />
+			<ToastProvider>
+				<AuthProvider>
+					<Routes>
+						<Route path="/" element={<LandingRoute />} />
+						<Route element={<GuestRoute />}>
+							<Route path="/login" element={<LoginPage />} />
+							<Route path="/register" element={<RegisterPage />} />
 						</Route>
-					</Route>
-					<Route path="*" element={<NotFoundPage />} />
-				</Routes>
-			</AuthProvider>
+						<Route element={<ProtectedRoute />}>
+							<Route path="/home" element={<HomePage />}>
+								<Route index element={<Navigate to="patients" replace />} />
+								<Route path="patients" element={<PatientsFeature />} />
+								<Route path="patients/:id" element={<ViewPatientForm />} />
+								<Route path="patients/new" element={<CreatePatientForm />} />
+								<Route path="calendar" element={<CalendarFeature />} />
+								<Route path="statistics" element={<StatisticsFeature />} />
+								<Route path="inventory" element={<InventoryFeature />} />
+							</Route>
+						</Route>
+						<Route path="*" element={<NotFoundPage />} />
+					</Routes>
+				</AuthProvider>
+			</ToastProvider>
 		</BrowserRouter>
 	);
 }

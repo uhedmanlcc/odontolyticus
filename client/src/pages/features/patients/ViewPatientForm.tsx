@@ -3,30 +3,33 @@ import { useEffect, useState } from "react";
 import { getPatient } from "@/services/patients";
 import { useParams } from "react-router-dom";
 import type { Patient } from "@/types/patients";
+import { useToast } from "@/hooks/useToast";
 
 const ViewPatientForm = () => {
 	const { id } = useParams();
 	const [patientData, setPatientData] = useState<Patient | null>(null);
+	const toast = useToast();
 
 	useEffect(() => {
-		// Fetch patient data by ID and populate the form fields
-		// You can use a service function like getPatientById(id) to fetch the data
 		if (id) {
 			getPatient(id)
 				.then((patient) => {
 					if (!patient) {
-						console.error("Paciente no encontrado");
-						// TODO: Show error message to the user
+						toast.open("error", "Paciente no encontrado.", { duration: null });
 					} else {
 						setPatientData(patient);
 					}
 				})
 				.catch((error) => {
 					console.error("Error al obtener el paciente:", error);
-					// TODO: Show error message to the user
+					toast.open(
+						"error",
+						error instanceof Error ? error.message : "No se pudo cargar el paciente.",
+						{ duration: null },
+					);
 				});
 		}
-	}, [id]);
+	}, [id, toast]);
 
 	return (
 		<section className="create-patient-form">
