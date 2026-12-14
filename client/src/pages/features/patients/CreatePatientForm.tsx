@@ -28,11 +28,7 @@ const CreatePatientForm = () => {
 			})
 			.catch((error: unknown) => {
 				console.error("Error al crear el paciente:", error);
-				toast.open(
-					"error",
-					error instanceof Error ? error.message : "No se pudo crear el paciente.",
-					{ duration: null },
-				);
+				toast.open("error", "No se pudo crear el paciente.", { duration: null });
 			});
 	};
 

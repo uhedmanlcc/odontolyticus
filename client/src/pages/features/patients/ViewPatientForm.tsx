@@ -22,11 +22,7 @@ const ViewPatientForm = () => {
 				})
 				.catch((error) => {
 					console.error("Error al obtener el paciente:", error);
-					toast.open(
-						"error",
-						error instanceof Error ? error.message : "No se pudo cargar el paciente.",
-						{ duration: null },
-					);
+					toast.open("error", "No se pudo cargar el paciente.", { duration: null });
 				});
 		}
 	}, [id, toast]);

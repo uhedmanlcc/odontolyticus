@@ -34,11 +34,7 @@ function PatientsFeature() {
 			.then((data) => setPatients(data))
 			.catch((error: unknown) => {
 				console.error("Error fetching patients:", error);
-				toast.open(
-					"error",
-					error instanceof Error ? error.message : "No se pudieron cargar los pacientes.",
-					{ duration: null },
-				);
+				toast.open("error", "No se pudieron cargar los pacientes.", { duration: null });
 			});
 	}, [toast]);
 
@@ -59,11 +55,7 @@ function PatientsFeature() {
 			})
 			.catch((error: unknown) => {
 				console.error("Error deleting patient:", error);
-				toast.open(
-					"error",
-					error instanceof Error ? error.message : "No se pudo eliminar el paciente.",
-					{ duration: null },
-				);
+				toast.open("error", "No se pudo eliminar el paciente.", { duration: null });
 			})
 			.finally(() => {
 				handleClose();
