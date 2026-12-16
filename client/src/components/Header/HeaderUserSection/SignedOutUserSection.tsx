@@ -1,19 +1,25 @@
 import { useAuth } from "@/auth/useAuth";
+import Button from "@/components/Button/Button";
 import { useNavigate } from "react-router-dom";
+import "./SignedOutUserSection.css";
 
 function SignedOutUserSection() {
 	const navigate = useNavigate();
 	const { startDemoSession } = useAuth();
 
 	return (
-		<button
-			onClick={() => {
-				startDemoSession();
-				navigate("/home");
-			}}
-		>
-			Login
-		</button>
+		<div className="signed-out-user-section__actions">
+			<Button
+				onClick={() => {
+					startDemoSession();
+					navigate("/home");
+				}}
+				variant="transparent"
+			>
+				Iniciar sesión
+			</Button>
+			<Button>Crear cuenta</Button>
+		</div>
 	);
 }
 

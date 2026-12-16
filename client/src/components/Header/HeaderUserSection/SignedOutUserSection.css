@@ -1,0 +1,5 @@
+.signed-out-user-section__actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
