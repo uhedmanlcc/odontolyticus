@@ -6,7 +6,7 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 The patient screen uses the shared service in `src/services/patients.ts`. Its data source is selected by the Vite mode:
 
-- `local` uses the fixtures in `src/data/mockPatients.ts`. It runs entirely in the browser, needs no API or database, and resets to the fixture data when the page is reloaded.
+- `development` uses the fixtures in `src/data/mockPatients.ts`. It runs entirely in the browser, needs no API or database, and resets to the fixture data when the page is reloaded.
 - `server` requests `GET /api/patients` from the local API. It does not silently fall back to fixture data if the API is unavailable.
 - `production` also uses the API.
 
@@ -23,7 +23,7 @@ npm run dev:client:server
 npm run dev
 ```
 
-Running `npm run dev` from `client/` starts Vite in local mode as well. The Vite development proxy forwards `/api` requests to `http://localhost:3000`; the API path is preserved.
+Running `npm run dev` from `client/` starts Vite in development mode, which uses fixture data. The Vite development proxy forwards `/api` requests to `http://localhost:3000` in server mode; the API path is preserved.
 
 Currently, two official plugins are available:
 
@@ -72,6 +72,7 @@ Run `npm run format` from the repository root to format client and server files 
 
 ## Project tasks
 
-- [x] Add a serverless local data provider with deterministic fixtures, so the client can run without the API server.
-- [x] Define a shared data-access contract for switching between fixtures and the local API.
-- [ ] Add automated tests for the main client flows in both local modes.
+- [ ] Add automated tests for the main client flows in both client data modes.
+- [ ] Share client and server entity types through a `shared/` package, inferring types from the server's Zod schemas where possible.
+- [ ] Organize client code by feature as areas such as patients, appointments, and clinical records grow.
+- [x] Enable npm workspaces for the client and server so dependencies and shared packages can be managed from the repository root.
