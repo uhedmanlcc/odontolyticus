@@ -45,3 +45,26 @@
 	justify-content: center;
 	color: #64748b;
 }
+
+.table__cell-content {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.table__actions-cell {
+	/* botón ≈ 2rem, gap 0.25rem, padding horizontal 2rem */
+	width: calc(var(--actions-count, 1) * 2rem + (var(--actions-count, 1) - 1) * 0.25rem + 2rem);
+}
+
+.table__actions {
+	display: flex;
+	flex-wrap: nowrap;
+	justify-content: center;
+	gap: 0.25rem;
+}
+
+.table__action-button {
+	flex-shrink: 0;
+	/* ...resto de tus estilos */
+}
