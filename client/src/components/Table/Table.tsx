@@ -35,6 +35,7 @@ function Table({ tableHeaders, tableData, getRowKey, rowActions, emptyMessage }:
 					</tr>
 				</thead>
 				<tbody>
+					{/* TODO: 1 line + ... (no jump) */}
 					{tableData.map((row) => (
 						<tr key={getRowKey(row)}>
 							{tableHeaders.map((header) => (

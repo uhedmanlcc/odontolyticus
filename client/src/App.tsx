@@ -15,6 +15,7 @@ import NotFoundPage from "@/pages/NotFoundPage";
 import RegisterPage from "@/pages/RegisterPage";
 import { ToastProvider } from "./providers/ToastProvider";
 import EditPatientForm from "./pages/features/patients/EditPatientForm";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 function LandingRoute() {
 	const { isDemoSession, isLoading, session } = useAuth();
@@ -66,34 +67,38 @@ function ProtectedRoute() {
 	return session ? <Outlet /> : <Navigate to="/login" replace state={{ from: location }} />;
 }
 
+const queryClient = new QueryClient();
+
 function App() {
 	return (
-		<BrowserRouter>
-			<ToastProvider>
-				<AuthProvider>
-					<Routes>
-						<Route path="/" element={<LandingRoute />} />
-						<Route element={<GuestRoute />}>
-							<Route path="/login" element={<LoginPage />} />
-							<Route path="/register" element={<RegisterPage />} />
-						</Route>
-						<Route element={<ProtectedRoute />}>
-							<Route path="/home" element={<HomePage />}>
-								<Route index element={<Navigate to="patients" replace />} />
-								<Route path="patients" element={<PatientsFeature />} />
-								<Route path="patients/:id" element={<ViewPatientForm />} />
-								<Route path="patients/:id/edit" element={<EditPatientForm />} />
-								<Route path="patients/new" element={<CreatePatientForm />} />
-								<Route path="calendar" element={<CalendarFeature />} />
-								<Route path="statistics" element={<StatisticsFeature />} />
-								<Route path="inventory" element={<InventoryFeature />} />
+		<QueryClientProvider client={queryClient}>
+			<BrowserRouter>
+				<ToastProvider>
+					<AuthProvider>
+						<Routes>
+							<Route path="/" element={<LandingRoute />} />
+							<Route element={<GuestRoute />}>
+								<Route path="/login" element={<LoginPage />} />
+								<Route path="/register" element={<RegisterPage />} />
 							</Route>
-						</Route>
-						<Route path="*" element={<NotFoundPage />} />
-					</Routes>
-				</AuthProvider>
-			</ToastProvider>
-		</BrowserRouter>
+							<Route element={<ProtectedRoute />}>
+								<Route path="/home" element={<HomePage />}>
+									<Route index element={<Navigate to="patients" replace />} />
+									<Route path="patients" element={<PatientsFeature />} />
+									<Route path="patients/:id" element={<ViewPatientForm />} />
+									<Route path="patients/:id/edit" element={<EditPatientForm />} />
+									<Route path="patients/new" element={<CreatePatientForm />} />
+									<Route path="calendar" element={<CalendarFeature />} />
+									<Route path="statistics" element={<StatisticsFeature />} />
+									<Route path="inventory" element={<InventoryFeature />} />
+								</Route>
+							</Route>
+							<Route path="*" element={<NotFoundPage />} />
+						</Routes>
+					</AuthProvider>
+				</ToastProvider>
+			</BrowserRouter>
+		</QueryClientProvider>
 	);
 }
 

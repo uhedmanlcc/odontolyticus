@@ -1,13 +1,14 @@
 import Button from "@/components/Button/Button";
 import Table, { type TableHeader } from "@/components/Table/Table";
 import "./PatientsFeature.css";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Patient } from "@/types/patients";
 import { deletePatient, getPatients } from "@/services/patients";
 import { Eye, Pencil, Trash } from "lucide-react";
 import Dialog from "@/components/Dialog/Dialog";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/useToast";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 const tableHeaders: TableHeader<Patient>[] = [
 	{
@@ -23,45 +24,43 @@ const tableHeaders: TableHeader<Patient>[] = [
 ];
 
 function PatientsFeature() {
-	const [patients, setPatients] = useState<Patient[]>([]);
 	const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
 	const [isDialogOpen, setIsDialogOpen] = useState(false);
 	const navigate = useNavigate();
 	const toast = useToast();
+	const queryClient = useQueryClient();
 
-	useEffect(() => {
-		getPatients()
-			.then((data) => setPatients(data))
-			.catch((error: unknown) => {
-				console.error("Error fetching patients:", error);
-				toast.open("error", "No se pudieron cargar los pacientes.", { duration: null });
-			});
-	}, [toast]);
+	const patientsQuery = useQuery({
+		queryKey: ["patients"],
+		queryFn: getPatients,
+		staleTime: 1000 * 60 * 5,
+		gcTime: 1000 * 60 * 10,
+	});
+
+	const deleteMutation = useMutation({
+		mutationFn: (id: string) => deletePatient(id),
+		onSuccess: async () => {
+			await queryClient.invalidateQueries({ queryKey: ["patients"] });
+			toast.open("success", "Paciente eliminado exitosamente.", { duration: 3000 });
+			handleClose();
+		},
+		onError: (error) => {
+			console.error("Error deleting patient:", error);
+			toast.open("error", "No se pudo eliminar el paciente.", { duration: null });
+		},
+	});
+
+	const patients = patientsQuery.data ?? [];
 
 	const handleClose = () => {
 		setIsDialogOpen(false);
 		setSelectedPatient(null);
 	};
 
-	const handleConfirm = () => {
-		if (!selectedPatient) return;
+	const handleConfirm = async () => {
+		if (!selectedPatient || deleteMutation.isPending) return;
 
-		deletePatient(selectedPatient.id)
-			.then(() => {
-				setPatients((prevPatients) =>
-					prevPatients.filter((patient) => patient.id !== selectedPatient.id),
-				);
-				toast.open("success", "Paciente eliminado exitosamente.", { duration: 3000 });
-			})
-			.catch((error: unknown) => {
-				console.error("Error deleting patient:", error);
-				toast.open("error", "No se pudo eliminar el paciente.", { duration: null });
-			})
-			.finally(() => {
-				handleClose();
-			});
-
-		handleClose();
+		deleteMutation.mutate(selectedPatient.id);
 	};
 
 	return (
@@ -107,10 +106,18 @@ function PatientsFeature() {
 				</p>
 
 				<div className="dialog__actions">
-					<Button variant="secondary" onClick={handleClose}>
+					<Button
+						variant="secondary"
+						onClick={handleClose}
+						disabled={deleteMutation.isPending}
+					>
 						Cancelar
 					</Button>
-					<Button variant="danger" onClick={handleConfirm}>
+					<Button
+						variant="danger"
+						onClick={handleConfirm}
+						disabled={deleteMutation.isPending}
+					>
 						Eliminar
 					</Button>
 				</div>

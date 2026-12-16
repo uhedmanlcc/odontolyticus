@@ -1,18 +1,36 @@
 import Button from "@/components/Button/Button";
-import type { SubmitEvent } from "react";
+import { type SubmitEvent } from "react";
 import { createPatient } from "@/services/patients";
 import { useNavigate } from "react-router-dom";
 import { useToast } from "@/hooks/useToast";
 import Form from "@/components/Form/Form";
 import FormActions from "@/components/Form/FormActions";
 import FormField from "@/components/Form/FormField";
+import { MoveLeft } from "lucide-react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 const CreatePatientForm = () => {
 	const navigate = useNavigate();
 	const toast = useToast();
+	const queryClient = useQueryClient();
+
+	const createMutation = useMutation({
+		mutationFn: createPatient,
+		onSuccess: async () => {
+			await queryClient.invalidateQueries({ queryKey: ["patients"] });
+			navigate("/home/patients");
+			toast.open("success", "Paciente creado exitosamente.", { duration: 3000 });
+		},
+		onError: (error) => {
+			console.error("Error al crear el paciente:", error);
+			toast.open("error", "No se pudo crear el paciente.", { duration: null });
+		},
+	});
 
 	const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
+		if (createMutation.isPending) return;
+
 		const formData = new FormData(event.currentTarget);
 		const patientData = {
 			first_name: String(formData.get("first_name") ?? "").trim(),
@@ -22,21 +40,15 @@ const CreatePatientForm = () => {
 			birth_date: String(formData.get("birth_date") ?? "").trim() || null,
 		};
 
-		createPatient(patientData)
-			.then((newPatient) => {
-				console.log("Paciente creado:", newPatient);
-				navigate("/home/patients");
-				toast.open("success", "Paciente creado exitosamente.", { duration: 3000 });
-			})
-			.catch((error: unknown) => {
-				console.error("Error al crear el paciente:", error);
-				toast.open("error", "No se pudo crear el paciente.", { duration: null });
-			});
+		createMutation.mutate(patientData);
 	};
 
 	return (
 		<section className="form">
-			<h2>Crear nuevo paciente</h2>
+			<Button onClick={() => window.history.back()} variant="transparent">
+				<MoveLeft />
+				Pacientes
+			</Button>
 
 			<Form onSubmit={handleSubmit}>
 				<FormField
@@ -63,13 +75,7 @@ const CreatePatientForm = () => {
 					placeholder=" "
 					fullWidth
 				/>
-				<FormField
-					id="phone"
-					name="phone"
-					type="tel"
-					label="Teléfono"
-					placeholder=" "
-				/>
+				<FormField id="phone" name="phone" type="tel" label="Teléfono" placeholder=" " />
 				<FormField
 					id="birth_date"
 					name="birth_date"
@@ -78,7 +84,9 @@ const CreatePatientForm = () => {
 				/>
 
 				<FormActions>
-					<Button type="submit">Crear paciente</Button>
+					<Button type="submit" disabled={createMutation.isPending}>
+						Crear paciente
+					</Button>
 				</FormActions>
 			</Form>
 		</section>

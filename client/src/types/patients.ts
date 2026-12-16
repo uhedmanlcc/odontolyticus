@@ -7,3 +7,5 @@ export type Patient = {
 	birth_date: string | null;
 	created_at: string;
 };
+
+export type UpdatePatientData = Omit<Patient, "created_at" | "id">;

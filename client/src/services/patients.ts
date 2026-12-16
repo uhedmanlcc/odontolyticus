@@ -1,5 +1,5 @@
 import { mockPatients } from "@/data/mockPatients";
-import type { Patient } from "@/types/patients";
+import type { Patient, UpdatePatientData } from "@/types/patients";
 
 export async function getPatients(): Promise<Patient[]> {
 	const mode = import.meta.env.MODE;
@@ -94,10 +94,7 @@ export async function createPatient(patient: Omit<Patient, "id" | "created_at">)
 	}
 }
 
-export async function updatePatient(
-	id: string,
-	patient: Omit<Patient, "created_at" | "id">,
-): Promise<Patient> {
+export async function updatePatient(id: string, patient: UpdatePatientData): Promise<Patient> {
 	const mode = import.meta.env.MODE;
 
 	switch (mode) {

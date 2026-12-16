@@ -7,26 +7,34 @@
 	border-radius: 4px;
 }
 
-.button:hover {
+.button:hover:not(:disabled) {
 	background-color: #0056b3;
 }
 
+.button:disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+}
+
+/* Secondary */
 .button--secondary {
 	background-color: #6c757d;
 }
 
-.button--secondary:hover {
+.button--secondary:hover:not(:disabled) {
 	background-color: #5a6268;
 }
 
+/* Danger */
 .button--danger {
 	background-color: #dc3545;
 }
 
-.button--danger:hover {
+.button--danger:hover:not(:disabled) {
 	background-color: #c82333;
 }
 
+/* Transparent */
 .button--transparent {
 	display: inline-flex;
 	width: fit-content;
@@ -45,7 +53,7 @@
 		border-color 120ms ease;
 }
 
-.button--transparent:hover {
+.button--transparent:hover:not(:disabled) {
 	border-color: rgb(128 128 128 / 40%);
 	background-color: rgb(128 128 128 / 15%);
 }
