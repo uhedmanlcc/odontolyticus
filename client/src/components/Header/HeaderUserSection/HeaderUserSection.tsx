@@ -1,4 +1,4 @@
-import { useAuth } from "@/auth/useAuth";
+import { useAuth } from "@/features/auth";
 import SignedInUserSection from "@/components/Header/HeaderUserSection/SignedInUserSection";
 import SignedOutUserSection from "@/components/Header/HeaderUserSection/SignedOutUserSection";
 

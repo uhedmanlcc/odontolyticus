@@ -1,4 +1,4 @@
-import { useAuth } from "@/auth/useAuth";
+import { useAuth } from "@/features/auth";
 import { useNavigate } from "react-router-dom";
 import Button from "@/components/Button/Button";
 import { useToast } from "@/hooks/useToast";

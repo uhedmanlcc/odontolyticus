@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState, type ReactNode } from "react";
-import Toast from "../components/Toast/Toast";
-import { ToastContext } from "../contexts/ToastContext";
+import Toast from "../../components/Toast/Toast";
+import { ToastContext } from "./ToastContext";
 import type { ToastData, ToastOptions, ToastType } from "@/components/Toast/Toast.types";
 
 const DEFAULT_TOAST_DURATION = 5000;

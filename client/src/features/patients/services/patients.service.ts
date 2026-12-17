@@ -1,4 +1,4 @@
-import { mockPatients } from "@/data/mockPatients";
+import { mockPatients } from "@/features/patients/data/mockPatients";
 import type { Patient, ReplacePatientInput } from "@odontolyticus/shared";
 
 export async function getPatients(): Promise<Patient[]> {

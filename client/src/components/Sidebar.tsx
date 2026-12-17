@@ -1,19 +1,20 @@
 import { NavLink } from "react-router-dom";
+import { ROUTES } from "@/app/routes";
 
 function Sidebar() {
 	return (
 		<aside>
 			<nav className="sidebar-nav" aria-label="Módulos">
-				<NavLink className="sidebar-nav__link" to="/home/patients">
+				<NavLink className="sidebar-nav__link" to={ROUTES.patients.list}>
 					Pacientes
 				</NavLink>
-				<NavLink className="sidebar-nav__link" to="/home/calendar">
+				<NavLink className="sidebar-nav__link" to={ROUTES.calendar}>
 					Calendario
 				</NavLink>
-				<NavLink className="sidebar-nav__link" to="/home/statistics">
+				<NavLink className="sidebar-nav__link" to={ROUTES.statistics}>
 					Estadísticas
 				</NavLink>
-				<NavLink className="sidebar-nav__link" to="/home/inventory">
+				<NavLink className="sidebar-nav__link" to={ROUTES.inventory}>
 					Inventario
 				</NavLink>
 			</nav>

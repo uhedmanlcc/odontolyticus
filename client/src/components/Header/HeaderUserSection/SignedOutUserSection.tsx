@@ -1,4 +1,4 @@
-import { useAuth } from "@/auth/useAuth";
+import { useAuth } from "@/features/auth";
 import Button from "@/components/Button/Button";
 import { useNavigate } from "react-router-dom";
 import "./SignedOutUserSection.css";

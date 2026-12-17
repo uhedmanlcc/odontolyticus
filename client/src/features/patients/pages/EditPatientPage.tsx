@@ -1,4 +1,3 @@
-import { getPatient, replacePatient } from "@/services/patients";
 import { useNavigate, useParams } from "react-router-dom";
 import { useToast } from "@/hooks/useToast";
 import Button from "@/components/Button/Button";
@@ -7,33 +6,17 @@ import FormActions from "@/components/Form/FormActions";
 import FormField from "@/components/Form/FormField";
 import type { SubmitEvent } from "react";
 import { MoveLeft } from "lucide-react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { usePatient } from "@/features/patients/hooks/usePatient";
+import { useUpdatePatient } from "@/features/patients/hooks/useUpdatePatient";
+import { ROUTES } from "@/app/routes";
 import type { ReplacePatientInput } from "@odontolyticus/shared";
 
-const EditPatientForm = () => {
+const EditPatientPage = () => {
 	const { id } = useParams();
 	const toast = useToast();
 	const navigate = useNavigate();
-	const queryClient = useQueryClient();
-
-	const { data: patient } = useQuery({
-		queryKey: ["patients", id],
-		queryFn: () => getPatient(id!),
-		enabled: !!id,
-	});
-
-	const replaceMutation = useMutation({
-		mutationFn: (data: ReplacePatientInput) => replacePatient(id!, data),
-		onSuccess: async () => {
-			await queryClient.invalidateQueries({ queryKey: ["patients"] });
-			navigate("/home/patients");
-			toast.open("success", "Paciente actualizado exitosamente.", { duration: 3000 });
-		},
-		onError: (error) => {
-			console.error("Error al actualizar el paciente:", error);
-			toast.open("error", "No se pudo actualizar el paciente.", { duration: null });
-		},
-	});
+	const { data: patient } = usePatient(id);
+	const replaceMutation = useUpdatePatient();
 
 	const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -45,13 +28,18 @@ const EditPatientForm = () => {
 		}
 
 		const formData = new FormData(event.currentTarget);
-		replaceMutation.mutate({
+		const patientData: ReplacePatientInput = {
 			first_name: String(formData.get("first_name") ?? "").trim(),
 			last_name: String(formData.get("last_name") ?? "").trim(),
 			email: String(formData.get("email") ?? "").trim() || null,
 			phone: String(formData.get("phone") ?? "").trim() || null,
 			birth_date: String(formData.get("birth_date") ?? "").trim() || null,
-		});
+		};
+
+		replaceMutation.mutate(
+			{ id, patient: patientData },
+			{ onSuccess: () => navigate(ROUTES.patients.list) },
+		);
 	};
 
 	return (
@@ -111,4 +99,4 @@ const EditPatientForm = () => {
 	);
 };
 
-export default EditPatientForm;
+export default EditPatientPage;

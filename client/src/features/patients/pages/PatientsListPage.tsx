@@ -1,14 +1,14 @@
 import Button from "@/components/Button/Button";
 import Table, { type TableHeader } from "@/components/Table/Table";
-import "./PatientsFeature.css";
+import "./PatientsListPage.css";
 import { useState } from "react";
 import type { Patient } from "@odontolyticus/shared";
-import { deletePatient, getPatients } from "@/services/patients";
 import { Eye, Pencil, Trash } from "lucide-react";
 import Dialog from "@/components/Dialog/Dialog";
 import { useNavigate } from "react-router-dom";
-import { useToast } from "@/hooks/useToast";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useDeletePatient } from "@/features/patients/hooks/useDeletePatient";
+import { usePatients } from "@/features/patients/hooks/usePatients";
+import { ROUTES } from "@/app/routes";
 
 const tableHeaders: TableHeader<Patient>[] = [
 	{
@@ -23,32 +23,12 @@ const tableHeaders: TableHeader<Patient>[] = [
 	},
 ];
 
-function PatientsFeature() {
+function PatientsListPage() {
 	const [selectedPatient, setSelectedPatient] = useState<Patient | null>(null);
 	const [isDialogOpen, setIsDialogOpen] = useState(false);
 	const navigate = useNavigate();
-	const toast = useToast();
-	const queryClient = useQueryClient();
-
-	const patientsQuery = useQuery({
-		queryKey: ["patients"],
-		queryFn: getPatients,
-		staleTime: 1000 * 60 * 5,
-		gcTime: 1000 * 60 * 10,
-	});
-
-	const deleteMutation = useMutation({
-		mutationFn: (id: string) => deletePatient(id),
-		onSuccess: async () => {
-			await queryClient.invalidateQueries({ queryKey: ["patients"] });
-			toast.open("success", "Paciente eliminado exitosamente.", { duration: 3000 });
-			handleClose();
-		},
-		onError: (error) => {
-			console.error("Error deleting patient:", error);
-			toast.open("error", "No se pudo eliminar el paciente.", { duration: null });
-		},
-	});
+	const patientsQuery = usePatients();
+	const deleteMutation = useDeletePatient();
 
 	const patients = patientsQuery.data ?? [];
 
@@ -60,13 +40,13 @@ function PatientsFeature() {
 	const handleConfirm = async () => {
 		if (!selectedPatient || deleteMutation.isPending) return;
 
-		deleteMutation.mutate(selectedPatient.id);
+		deleteMutation.mutate(selectedPatient.id, { onSuccess: handleClose });
 	};
 
 	return (
 		<section className="patients-feature">
 			<div className="patients-feature__actions">
-				<Button onClick={() => navigate("/home/patients/new")}>Nuevo paciente</Button>
+				<Button onClick={() => navigate(ROUTES.patients.create)}>Nuevo paciente</Button>
 			</div>
 			<Table
 				tableHeaders={tableHeaders}
@@ -78,7 +58,7 @@ function PatientsFeature() {
 						icon: <Eye />,
 						tooltip: "Ver detalles del paciente",
 						action: (patient: Patient) => {
-							navigate(`/home/patients/${patient.id}`);
+							navigate(ROUTES.patients.detail(patient.id));
 						},
 					},
 					{
@@ -86,7 +66,7 @@ function PatientsFeature() {
 						icon: <Pencil />,
 						tooltip: "Editar paciente",
 						action: (patient: Patient) => {
-							navigate(`/home/patients/${patient.id}/edit`);
+							navigate(ROUTES.patients.edit(patient.id));
 						},
 					},
 					{
@@ -126,4 +106,4 @@ function PatientsFeature() {
 	);
 }
 
-export default PatientsFeature;
+export default PatientsListPage;

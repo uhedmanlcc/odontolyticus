@@ -1,31 +1,16 @@
 import Button from "@/components/Button/Button";
 import { type SubmitEvent } from "react";
-import { createPatient } from "@/services/patients";
 import { useNavigate } from "react-router-dom";
-import { useToast } from "@/hooks/useToast";
 import Form from "@/components/Form/Form";
 import FormActions from "@/components/Form/FormActions";
 import FormField from "@/components/Form/FormField";
 import { MoveLeft } from "lucide-react";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useCreatePatient } from "@/features/patients/hooks/useCreatePatient";
+import { ROUTES } from "@/app/routes";
 
-const CreatePatientForm = () => {
+const CreatePatientPage = () => {
 	const navigate = useNavigate();
-	const toast = useToast();
-	const queryClient = useQueryClient();
-
-	const createMutation = useMutation({
-		mutationFn: createPatient,
-		onSuccess: async () => {
-			await queryClient.invalidateQueries({ queryKey: ["patients"] });
-			navigate("/home/patients");
-			toast.open("success", "Paciente creado exitosamente.", { duration: 3000 });
-		},
-		onError: (error) => {
-			console.error("Error al crear el paciente:", error);
-			toast.open("error", "No se pudo crear el paciente.", { duration: null });
-		},
-	});
+	const createMutation = useCreatePatient();
 
 	const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
@@ -40,7 +25,7 @@ const CreatePatientForm = () => {
 			birth_date: String(formData.get("birth_date") ?? "").trim() || null,
 		};
 
-		createMutation.mutate(patientData);
+		createMutation.mutate(patientData, { onSuccess: () => navigate(ROUTES.patients.list) });
 	};
 
 	return (
@@ -93,4 +78,4 @@ const CreatePatientForm = () => {
 	);
 };
 
-export default CreatePatientForm;
+export default CreatePatientPage;

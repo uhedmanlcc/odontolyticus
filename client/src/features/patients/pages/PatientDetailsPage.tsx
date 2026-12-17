@@ -1,34 +1,24 @@
-import { useEffect, useState } from "react";
-import { getPatient } from "@/services/patients";
+import { useEffect } from "react";
 import { useParams } from "react-router-dom";
-import type { Patient } from "@odontolyticus/shared";
 import { useToast } from "@/hooks/useToast";
 import Form from "@/components/Form/Form";
 import FormField from "@/components/Form/FormField";
 import Button from "@/components/Button/Button";
 import { MoveLeft } from "lucide-react";
+import { usePatient } from "@/features/patients/hooks/usePatient";
 
-const ViewPatientForm = () => {
+const PatientDetailsPage = () => {
 	const { id } = useParams();
-	const [patientData, setPatientData] = useState<Patient | null>(null);
 	const toast = useToast();
+	const patientQuery = usePatient(id);
+	const patientData = patientQuery.data;
 
 	useEffect(() => {
-		if (id) {
-			getPatient(id)
-				.then((patient) => {
-					if (!patient) {
-						toast.open("error", "Paciente no encontrado.", { duration: null });
-					} else {
-						setPatientData(patient);
-					}
-				})
-				.catch((error) => {
-					console.error("Error al obtener el paciente:", error);
-					toast.open("error", "No se pudo cargar el paciente.", { duration: null });
-				});
+		if (patientQuery.error) {
+			console.error("Error al obtener el paciente:", patientQuery.error);
+			toast.open("error", "No se pudo cargar el paciente.", { duration: null });
 		}
-	}, [id, toast]);
+	}, [patientQuery.error, toast]);
 
 	return (
 		<section className="form">
@@ -86,4 +76,4 @@ const ViewPatientForm = () => {
 	);
 };
 
-export default ViewPatientForm;
+export default PatientDetailsPage;
