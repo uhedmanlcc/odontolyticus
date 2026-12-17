@@ -1,0 +1,26 @@
+.landing-layout {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 100svh;
+	width: 100%;
+}
+
+.landing-layout__main {
+	display: flex;
+	flex: 1;
+	min-height: 0;
+	padding: 24px;
+	box-sizing: border-box;
+}
+
+.landing-layout__main > .dev-placeholder {
+	flex: 1;
+	min-height: 60svh;
+}
+
+@media (max-width: 640px) {
+	.landing-layout__main {
+		padding: 12px;
+	}
+}

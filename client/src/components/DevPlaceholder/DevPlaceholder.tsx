@@ -1,3 +1,5 @@
+import "./DevPlaceholder.css";
+
 type DevPlaceholderProps = {
 	text: string;
 	children?: React.ReactNode;

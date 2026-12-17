@@ -1,0 +1,13 @@
+.landing-layout > footer,
+.authenticated-layout > footer {
+	padding: 16px 24px;
+	border-top: 1px solid var(--border);
+	box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+	.landing-layout > footer,
+	.authenticated-layout > footer {
+		padding: 12px;
+	}
+}

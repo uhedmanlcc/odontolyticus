@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { ROUTES } from "@/app/routes";
+import "./Sidebar.css";
 
 function Sidebar() {
 	return (
