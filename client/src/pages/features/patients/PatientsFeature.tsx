@@ -2,7 +2,7 @@ import Button from "@/components/Button/Button";
 import Table, { type TableHeader } from "@/components/Table/Table";
 import "./PatientsFeature.css";
 import { useState } from "react";
-import type { Patient } from "@/types/patients";
+import type { Patient } from "@odontolyticus/shared";
 import { deletePatient, getPatients } from "@/services/patients";
 import { Eye, Pencil, Trash } from "lucide-react";
 import Dialog from "@/components/Dialog/Dialog";

@@ -1,7 +1,9 @@
 import "dotenv/config";
-import { Pool } from "pg";
+import pg from "pg";
 
-export const pool = new Pool({
+pg.types.setTypeParser(1082, (value) => value);
+
+export const pool = new pg.Pool({
 	host: process.env.PGHOST,
 	port: Number(process.env.PGPORT ?? 5432),
 	database: process.env.PGDATABASE,

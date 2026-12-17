@@ -4,7 +4,7 @@ import {
 	patchPatientSchema,
 	patientIdSchema,
 	replacePatientSchema,
-} from "@/schemas/patient.schema.js";
+} from "@odontolyticus/shared";
 
 describe("createPatientSchema", () => {
 	describe("ok", () => {

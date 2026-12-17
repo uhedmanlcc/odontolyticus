@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ZodError } from "zod";
 import { InternalError } from "@/errors/internal-error.js";
-import type { Patient } from "@/models/patient.model.js";
+import type { PatientRecord } from "@/schemas/patient.schema.js";
 import * as patientModel from "@/models/patient.model.js";
 import * as patientService from "@/services/patient.service.js";
 import { NotFoundError } from "@/errors/not-found-error.js";
@@ -9,7 +9,7 @@ import { NotFoundError } from "@/errors/not-found-error.js";
 vi.mock("@/models/patient.model.js");
 
 const patientId = "00000000-0000-4000-8000-000000000001";
-const patient: Patient = {
+const patient: PatientRecord = {
 	id: patientId,
 	first_name: "Ana",
 	last_name: "Lopez",

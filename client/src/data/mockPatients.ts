@@ -1,4 +1,4 @@
-import type { Patient } from "@/types/patients";
+import type { Patient } from "@odontolyticus/shared";
 
 export const mockPatients: Patient[] = [
 	{

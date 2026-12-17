@@ -1,5 +1,5 @@
 import type { NextFunction, Request, Response } from "express";
-import { patientIdSchema } from "../schemas/patient.schema.js";
+import { patientIdSchema } from "@odontolyticus/shared";
 
 export function validatePatientId(request: Request, response: Response, next: NextFunction): void {
 	const result = patientIdSchema.safeParse(request.params.id);

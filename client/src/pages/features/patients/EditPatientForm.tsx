@@ -1,4 +1,4 @@
-import { getPatient, updatePatient } from "@/services/patients";
+import { getPatient, replacePatient } from "@/services/patients";
 import { useNavigate, useParams } from "react-router-dom";
 import { useToast } from "@/hooks/useToast";
 import Button from "@/components/Button/Button";
@@ -8,7 +8,7 @@ import FormField from "@/components/Form/FormField";
 import type { SubmitEvent } from "react";
 import { MoveLeft } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { UpdatePatientData } from "@/types/patients";
+import type { ReplacePatientInput } from "@odontolyticus/shared";
 
 const EditPatientForm = () => {
 	const { id } = useParams();
@@ -22,8 +22,8 @@ const EditPatientForm = () => {
 		enabled: !!id,
 	});
 
-	const updateMutation = useMutation({
-		mutationFn: (data: UpdatePatientData) => updatePatient(id!, data),
+	const replaceMutation = useMutation({
+		mutationFn: (data: ReplacePatientInput) => replacePatient(id!, data),
 		onSuccess: async () => {
 			await queryClient.invalidateQueries({ queryKey: ["patients"] });
 			navigate("/home/patients");
@@ -37,7 +37,7 @@ const EditPatientForm = () => {
 
 	const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		if (updateMutation.isPending) return;
+		if (replaceMutation.isPending) return;
 
 		if (!id) {
 			toast.open("error", "ID de paciente no válido.", { duration: null });
@@ -45,7 +45,7 @@ const EditPatientForm = () => {
 		}
 
 		const formData = new FormData(event.currentTarget);
-		updateMutation.mutate({
+		replaceMutation.mutate({
 			first_name: String(formData.get("first_name") ?? "").trim(),
 			last_name: String(formData.get("last_name") ?? "").trim(),
 			email: String(formData.get("email") ?? "").trim() || null,
@@ -102,7 +102,7 @@ const EditPatientForm = () => {
 					label="Fecha de nacimiento"
 				/>
 				<FormActions>
-					<Button type="submit" disabled={updateMutation.isPending}>
+					<Button type="submit" disabled={replaceMutation.isPending}>
 						Guardar cambios
 					</Button>
 				</FormActions>

@@ -3,20 +3,11 @@ import type {
 	CreatePatientInput,
 	PatchPatientInput,
 	ReplacePatientInput,
-} from "../schemas/patient.schema.js";
+} from "@odontolyticus/shared";
+import type { PatientRecord } from "../schemas/patient.schema.js";
 
-export type Patient = {
-	id: string;
-	first_name: string;
-	last_name: string;
-	email: string | null;
-	phone: string | null;
-	birth_date: string | null;
-	created_at: Date;
-};
-
-export async function getPatients(): Promise<Patient[]> {
-	const result = await pool.query<Patient>(`
+export async function getPatients(): Promise<PatientRecord[]> {
+	const result = await pool.query<PatientRecord>(`
         SELECT id, first_name, last_name, email, phone, birth_date, created_at
         FROM patients
         WHERE deleted_at IS NULL
@@ -26,8 +17,8 @@ export async function getPatients(): Promise<Patient[]> {
 	return result.rows;
 }
 
-export async function getPatient(id: string): Promise<Patient | null> {
-	const result = await pool.query<Patient>(
+export async function getPatient(id: string): Promise<PatientRecord | null> {
+	const result = await pool.query<PatientRecord>(
 		`SELECT id, first_name, last_name, email, phone, birth_date, created_at
 		 FROM patients
 		 WHERE id = $1 AND deleted_at IS NULL`,
@@ -37,12 +28,18 @@ export async function getPatient(id: string): Promise<Patient | null> {
 	return result.rows[0] ?? null;
 }
 
-export async function createPatient(patient: CreatePatientInput): Promise<Patient | null> {
-	const result = await pool.query<Patient>(
+export async function createPatient(patient: CreatePatientInput): Promise<PatientRecord | null> {
+	const result = await pool.query<PatientRecord>(
 		`INSERT INTO patients (first_name, last_name, email, phone, birth_date)
 		 VALUES ($1, $2, $3, $4, $5)
 		 RETURNING id, first_name, last_name, email, phone, birth_date, created_at`,
-		[patient.first_name, patient.last_name, patient.email, patient.phone, patient.birth_date],
+		[
+			patient.first_name,
+			patient.last_name,
+			patient.email ?? null,
+			patient.phone ?? null,
+			patient.birth_date ?? null,
+		],
 	);
 
 	return result.rows[0] ?? null;
@@ -51,8 +48,8 @@ export async function createPatient(patient: CreatePatientInput): Promise<Patien
 export async function replacePatient(
 	id: string,
 	patient: ReplacePatientInput,
-): Promise<Patient | null> {
-	const result = await pool.query<Patient>(
+): Promise<PatientRecord | null> {
+	const result = await pool.query<PatientRecord>(
 		`UPDATE patients
 		 SET first_name = $1, last_name = $2, email = $3, phone = $4, birth_date = $5
 		 WHERE id = $6 AND deleted_at IS NULL
@@ -73,7 +70,7 @@ export async function replacePatient(
 export async function patchPatient(
 	id: string,
 	patient: PatchPatientInput,
-): Promise<Patient | null> {
+): Promise<PatientRecord | null> {
 	const assignments: string[] = [];
 	const values: (string | null)[] = [];
 
@@ -86,7 +83,7 @@ export async function patchPatient(
 	}
 
 	values.push(id);
-	const result = await pool.query<Patient>(
+	const result = await pool.query<PatientRecord>(
 		`UPDATE patients
 		 SET ${assignments.join(", ")}
 		 WHERE id = $${values.length} AND deleted_at IS NULL

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { getPatient } from "@/services/patients";
 import { useParams } from "react-router-dom";
-import type { Patient } from "@/types/patients";
+import type { Patient } from "@odontolyticus/shared";
 import { useToast } from "@/hooks/useToast";
 import Form from "@/components/Form/Form";
 import FormField from "@/components/Form/FormField";

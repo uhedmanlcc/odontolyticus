@@ -73,6 +73,5 @@ Run `npm run format` from the repository root to format client and server files 
 ## Project tasks
 
 - [ ] Add automated tests for the main client flows in both client data modes.
-- [ ] Share client and server entity types through a `shared/` package, inferring types from the server's Zod schemas where possible.
 - [ ] Organize client code by feature as areas such as patients, appointments, and clinical records grow.
 - [x] Enable npm workspaces for the client and server so dependencies and shared packages can be managed from the repository root.
