@@ -7,7 +7,11 @@
 		"dev": "tsx watch src/index.ts",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"test:coverage": "vitest run --coverage"
+		"test:coverage": "vitest run --coverage",
+		"db:up": "docker compose up -d --wait",
+		"db:down": "docker compose -f server/compose.yaml down",
+		"db:reset": "docker compose -f server/compose.yaml down -v && docker compose -f server/compose.yaml up -d",
+		"db:logs": "docker compose -f server/compose.yaml logs -f db"
 	},
 	"keywords": [],
 	"author": "",

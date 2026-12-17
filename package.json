@@ -9,7 +9,7 @@
 		"shared"
 	],
 	"scripts": {
-		"dev:full": "concurrently -n client,server -c cyan,green \"npm:dev:client:api\" \"npm:dev:server\"",
+		"dev:full": "npm run db:up && concurrently -n client,server -c cyan,green \"npm:dev:client:api\" \"npm:dev:server\"",
 		"dev:client": "npm run dev --workspace=client",
 		"dev:client:api": "npm run dev:api --workspace=client",
 		"dev:server": "npm run dev --workspace=server",
@@ -20,7 +20,11 @@
 		"lint:client": "npm run lint --workspace=client",
 		"test": "npm run test --workspace=server --if-present",
 		"format": "prettier --write .",
-		"format:check": "prettier --check ."
+		"format:check": "prettier --check .",
+		"db:up": "npm run db:up --workspace=server",
+		"db:down": "npm run db:down --workspace=server",
+		"db:reset": "npm run db:reset --workspace=server",
+		"db:logs": "npm run db:logs --workspace=server"
 	},
 	"repository": {
 		"type": "git",
