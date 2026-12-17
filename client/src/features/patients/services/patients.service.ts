@@ -1,5 +1,5 @@
 import { mockPatients } from "@/features/patients/data/mockPatients";
-import type { Patient, ReplacePatientInput } from "@odontolyticus/shared";
+import type { CreatePatientInput, Patient, ReplacePatientInput } from "@odontolyticus/shared";
 
 export async function getPatients(): Promise<Patient[]> {
 	const mode = import.meta.env.MODE;
@@ -57,16 +57,34 @@ export async function getPatient(id: string): Promise<Patient> {
 	}
 }
 
-export async function createPatient(patient: Omit<Patient, "id" | "created_at">): Promise<Patient> {
+export async function createPatient(patient: CreatePatientInput): Promise<Patient> {
 	const mode = import.meta.env.MODE;
 
 	switch (mode) {
 		case "development":
 		case "local": {
+			const now = new Date().toISOString();
 			const newPatient: Patient = {
 				...patient,
 				id: String(Date.now()),
-				created_at: new Date().toISOString(),
+				document_type: patient.document_type ?? null,
+				document_number: patient.document_number ?? null,
+				birth_date: patient.birth_date ?? null,
+				birth_place: patient.birth_place ?? null,
+				nationality: patient.nationality ?? null,
+				email: patient.email ?? null,
+				phone: patient.phone ?? null,
+				address: patient.address ?? null,
+				locality: patient.locality ?? null,
+				province: patient.province ?? null,
+				country: patient.country ?? null,
+				postal_code: patient.postal_code ?? null,
+				marital_status: patient.marital_status ?? null,
+				occupation: patient.occupation ?? null,
+				health_insurance: patient.health_insurance ?? null,
+				health_insurance_number: patient.health_insurance_number ?? null,
+				created_at: now,
+				updated_at: now,
 			};
 			mockPatients.push(newPatient);
 			return newPatient;

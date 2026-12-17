@@ -8,6 +8,7 @@ export {
 export type {
 	CreatePatientInput,
 	Patient,
+	PatientListItem,
 	PatchPatientInput,
 	ReplacePatientInput,
 } from "./patient.schema.js";

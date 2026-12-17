@@ -158,6 +158,22 @@ describe("replacePatientSchema", () => {
 			const result = replacePatientSchema.safeParse({
 				first_name: "Carlos",
 				last_name: "Perez",
+				document_type: null,
+				document_number: null,
+				birth_date: null,
+				birth_place: null,
+				nationality: null,
+				email: null,
+				phone: null,
+				address: null,
+				locality: null,
+				province: null,
+				country: null,
+				postal_code: null,
+				marital_status: null,
+				occupation: null,
+				health_insurance: null,
+				health_insurance_number: null,
 			});
 
 			expect(result.success).toBe(true);

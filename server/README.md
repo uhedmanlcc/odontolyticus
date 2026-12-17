@@ -25,19 +25,18 @@ docker compose -f server/compose.yaml up -d
 docker compose -f server/compose.yaml ps
 ```
 
-The first initialization creates the `patients` table and inserts a synthetic Juan Pérez fixture. The SQL scripts run only when PostgreSQL initializes an empty data volume; ordinary `docker compose down` preserves the database. To inspect the patients:
+The first initialization creates the `patients` table and inserts a synthetic Juan Pérez fixture. The initialization script runs only when PostgreSQL initializes an empty data volume; ordinary `docker compose down` preserves the database. To inspect the patients:
 
 ```sh
 docker compose -f server/compose.yaml exec db sh -c \
   'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT id, first_name, last_name FROM patients;"'
 ```
 
-Patient deletion is logical: `DELETE /api/patients/:id` sets `deleted_at`, and normal patient lists omit deleted rows. The `002_add_patient_deleted_at.sql` script runs automatically for a new database volume. For an existing volume, apply it once from the repository root:
+Patient deletion is logical: `DELETE /api/patients/:id` sets `deleted_at`, and normal patient lists omit deleted rows. To recreate an existing local database with the current schema, remove its volume and initialize it again from the repository root. This deletes all data in that database:
 
 ```sh
-docker compose -f server/compose.yaml exec -T db \
-  sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"' \
-  < server/db/init/002_add_patient_deleted_at.sql
+docker compose -f server/compose.yaml down -v
+docker compose -f server/compose.yaml up -d
 ```
 
 ## Running the API
