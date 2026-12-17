@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import "@/components/Field.css";
 
 type FormSelectProps = Omit<ComponentProps<"select">, "id"> & {
 	id: string;

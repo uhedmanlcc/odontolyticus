@@ -1,0 +1,86 @@
+.form__field,
+.details__field {
+	position: relative;
+	min-width: 0;
+}
+
+.form__field--full,
+.details__field--full {
+	grid-column: 1 / -1;
+}
+
+.form__field input,
+.form__field select,
+.details__value {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	padding: 1rem 0.75rem 0.25rem;
+	border: 1px solid var(--border, #d1d5db);
+	border-radius: 6px;
+	background: transparent;
+	color: inherit;
+	font-family: inherit;
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+}
+
+.form__field input,
+.form__field select {
+	height: 44px;
+	outline: none;
+	transition: border-color 150ms ease;
+}
+
+.details__value {
+	display: flex;
+	align-items: center;
+	margin: 0;
+	overflow-wrap: anywhere;
+	user-select: text;
+}
+
+.form__field label,
+.details__label {
+	position: absolute;
+	left: 0.75rem;
+	color: var(--text-secondary, #6b7280);
+	font-size: 0.875rem;
+	pointer-events: none;
+	transition: 150ms ease;
+}
+
+.form__field label {
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.details__label {
+	top: 0.25rem;
+	transform: none;
+	font-size: 0.65rem;
+}
+
+.form__field input:focus,
+.form__field select:focus {
+	border-color: var(--accent);
+}
+
+.form__field input:focus + label,
+.form__field input:not(:placeholder-shown) + label,
+.form__field input[type="date"] + label,
+.form__field select + label {
+	top: 0.25rem;
+	transform: none;
+	font-size: 0.65rem;
+}
+
+.form__field input:focus + label,
+.form__field select:focus + label {
+	color: var(--accent);
+}
+
+.form__field select {
+	padding-right: 1.5rem;
+	cursor: pointer;
+}

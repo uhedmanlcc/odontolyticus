@@ -1,0 +1,16 @@
+.patient-details-page {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+.patient-details-page__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.patient-details-page h2 {
+	margin: 0;
+}
